@@ -4,7 +4,7 @@ import type {
   SubmitHandler,
   UseFormGetValues,
   UseFormReturn,
-  UseFormSetError
+  UseFormSetError,
 } from "react-hook-form";
 
 export type BuiltInFieldType =
@@ -60,20 +60,32 @@ export type FormFieldSchema =
   | ObjectFieldSchema
   | ArrayFieldSchema;
 
-export type CustomFieldRendererProps = {
-  fieldSchema: FormFieldSchema;
+export type CustomFieldRendererProps<
+  TFieldSchema extends AnyFieldSchema = FormFieldSchema,
+> = {
+  fieldSchema: TFieldSchema;
   control: Control<FormValues>;
 };
 
-export type CustomRender = Record<
+export type CustomRender<
+  TFieldSchema extends AnyFieldSchema = FormFieldSchema,
+> = Record<
   string,
-  React.ComponentType<CustomFieldRendererProps>
+  React.ComponentType<CustomFieldRendererProps<TFieldSchema>>
 >;
 
-export type UiConfig = {
-  renderersByName?: CustomRender;
-  renderersByType?: CustomRender;
+export type UiConfig<
+  TFieldSchema extends AnyFieldSchema = FormFieldSchema,
+> = {
+  renderersByName?: CustomRender<TFieldSchema>;
+  renderersByType?: CustomRender<TFieldSchema>;
 };
+
+type UpdateFieldSchemaResult<TFieldSchema extends AnyFieldSchema> =
+  TFieldSchema extends unknown
+    ? Partial<Omit<TFieldSchema, "type" | "name" | "fields">> &
+        Record<string, any>
+    : never;
 
 export interface FormGeneratorProps<
   TFieldSchema extends AnyFieldSchema = FormFieldSchema,
@@ -82,16 +94,13 @@ export interface FormGeneratorProps<
   onSubmit: SubmitHandler<FormValues>;
   values?: FormValues;
   submitButton?: boolean | React.ReactNode;
-  uiConfig?: UiConfig;
-
+  uiConfig?: UiConfig<TFieldSchema>;
   validate?: Record<
     string,
     (args: { value: any; values: FormValues }) => string | undefined
   >;
-
   onError?: (errors: Record<string, string>) => void;
   onDirty?: (isDirty: boolean) => void;
-
   onFieldChange?: Record<
     string,
     (helpers: {
@@ -102,18 +111,13 @@ export interface FormGeneratorProps<
       getValues: UseFormGetValues<FormValues>;
     }) => void
   >;
-
   updateFieldSchema?: {
     [key: string]: (args: {
       path: string;
-      fieldSchema: Readonly<FormFieldSchema>;
+      fieldSchema: Readonly<TFieldSchema>;
       values: FormValues;
     }) =>
-      | (Partial<Omit<FormFieldSchema, "type" | "name" | "fields">> &
-          Record<string, any>)
-      | Promise<
-          Partial<Omit<FormFieldSchema, "type" | "name" | "fields">> &
-            Record<string, any>
-        >;
+      | UpdateFieldSchemaResult<TFieldSchema>
+      | Promise<UpdateFieldSchemaResult<TFieldSchema>>;
   };
 }
