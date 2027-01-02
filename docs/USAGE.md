@@ -1,6 +1,6 @@
 # AutoForma React v2 — Usage guide
 
-This guide targets the 2.0.0-rc.3 release candidate. The [interactive documentation](https://sajinael98.github.io/autoforma-react/) runs the same examples. No knowledge of Corevia, Mantine or Refine is required.
+This guide targets the 2.0.0-rc.3 release candidate. The [interactive documentation](https://sajinael98.github.io/autoforma-react/) runs the same examples. No knowledge of Mantine or Refine is required.
 
 ## Installation and mental model
 
@@ -20,7 +20,7 @@ For an existing React project, install only the library and React Hook Form. Rea
 4. Render the form; the library manages a single React Hook Form runtime, validation and submission.
 5. Use your own API, persistence, authorization, design system and business workflows.
 
-Each example below is a complete TSX component. Copy it into `src/App.tsx` in a new Vite project to run it. The `autoforma-example` class is optional and styles the Storybook preview only. No library stylesheet is required.
+Each example below is a complete TSX component. Copy it into `src/App.tsx` in a new Vite project to run it. The `autoforma-example` class is optional and styles the documentation website preview only. No library stylesheet is required.
 
 ## Form data and schema rules
 
@@ -93,7 +93,7 @@ External submit returns a promise with `submitted` (values), `invalid` (flat err
 
 Start with a typed model, define your schema once, and render a complete form. The form manages values, validation and submission without requiring a UI framework.
 
-[Interactive demo](https://sajinael98.github.io/autoforma-react/?path=/docs/examples-basic-product-form--docs) · [Example source](../src/stories/V2/examples/ProductForm.tsx)
+[Interactive demo](https://sajinael98.github.io/autoforma-react/#/product) · [Example source](../website/src/examples/ProductForm.tsx)
 
 Enter a product name and price, then submit. Clear the price or enter a negative number to see validation.
 
@@ -129,7 +129,7 @@ export default function ProductExample() {
 
 Explore every native scalar input, validation rules, and transparent layout groups. Group names do not appear in submitted data.
 
-[Interactive demo](https://sajinael98.github.io/autoforma-react/?path=/docs/examples-built-in-fields--docs) · [Example source](../src/stories/V2/examples/BuiltInFields.tsx)
+[Interactive demo](https://sajinael98.github.io/autoforma-react/#/built-in) · [Example source](../website/src/examples/BuiltInFields.tsx)
 
 Enter a full name and valid email, then submit. Try an invalid email or age below 18 first.
 
@@ -171,7 +171,7 @@ export default function ContactExample() {
 
 Build a purchase order with a nested supplier object and an editable array of line items. Calculated totals use typed field-change handlers and actual row paths.
 
-[Interactive demo](https://sajinael98.github.io/autoforma-react/?path=/docs/examples-nested-objects-and-arrays--docs) · [Example source](../src/stories/V2/examples/NestedCollections.tsx)
+[Interactive demo](https://sajinael98.github.io/autoforma-react/#/nested) · [Example source](../website/src/examples/NestedCollections.tsx)
 
 Change quantity or price, add and remove a row, enter item and supplier names, and submit to inspect the JSON.
 
@@ -215,7 +215,7 @@ export default function OrderExample() {
 
 Combine declarative rules, a required-message override, and async application validators. A checkbox must be explicitly validated when acceptance is mandatory.
 
-[Interactive demo](https://sajinael98.github.io/autoforma-react/?path=/docs/examples-validation-and-async-rules--docs) · [Example source](../src/stories/V2/examples/AsyncValidation.tsx)
+[Interactive demo](https://sajinael98.github.io/autoforma-react/#/async) · [Example source](../website/src/examples/AsyncValidation.tsx)
 
 Enter taken as the username, accept the terms and submit. Replace it with available and submit again.
 
@@ -248,7 +248,7 @@ export default function ValidationExample() {
 
 Load existing record values, manage dirty state, submit and reset from an external toolbar, and toggle readonly. This is the pattern for application-owned Create/Edit pages.
 
-[Interactive demo](https://sajinael98.github.io/autoforma-react/?path=/docs/examples-edit-forms-and-external-save--docs) · [Example source](../src/stories/V2/examples/ExternalActions.tsx)
+[Interactive demo](https://sajinael98.github.io/autoforma-react/#/external-actions) · [Example source](../website/src/examples/ExternalActions.tsx)
 
 Edit the record name; observe the dirty indicator. Load another record, toggle readonly, and use Save externally or Reset.
 
@@ -289,7 +289,7 @@ export default function RecordExample() {
 
 Populate city options when country changes; the schema updater receives a dependency snapshot and AbortSignal. A field-change handler clears the old city value.
 
-[Interactive demo](https://sajinael98.github.io/autoforma-react/?path=/docs/examples-dependent-fields-and-dynamic-schema--docs) · [Example source](../src/stories/V2/examples/DependentFields.tsx)
+[Interactive demo](https://sajinael98.github.io/autoforma-react/#/dependent-fields) · [Example source](../website/src/examples/DependentFields.tsx)
 
 Switch between United States and Jordan, then select a city. The previous selection is cleared and only the current country's options are offered.
 
@@ -320,7 +320,7 @@ export default function AddressExample() {
 
 Register an application-specific resource selector and a transparent section layout with definePlugin. The renderer uses the supplied RHF control, actual field name, accessibility and readonly.
 
-[Interactive demo](https://sajinael98.github.io/autoforma-react/?path=/docs/examples-custom-fields-and-layouts--docs) · [Example source](../src/stories/V2/examples/CustomPlugin.tsx)
+[Interactive demo](https://sajinael98.github.io/autoforma-react/#/custom-plugin) · [Example source](../website/src/examples/CustomPlugin.tsx)
 
 Enter a transfer title, select a warehouse and Save. Replace the local options with an application-owned resource lookup in your own plugin.
 
@@ -377,7 +377,7 @@ export default function PluginExample() {
 
 Use AutoForm directly when a reusable factory is unnecessary. Descendant components share the same form runtime with useAutoFormContext; useWatch subscribes only to the selected field.
 
-[Interactive demo](https://sajinael98.github.io/autoforma-react/?path=/docs/examples-direct-autoform-and-form-context--docs) · [Example source](../src/stories/V2/examples/DirectForm.tsx)
+[Interactive demo](https://sajinael98.github.io/autoforma-react/#/context) · [Example source](../website/src/examples/DirectForm.tsx)
 
 Type a name and see the live greeting update. Use Clear to update the value through the context, then submit.
 
@@ -423,7 +423,7 @@ export default function DirectFormExample() {
 
 Keep the form engine independent of your design system. Override text rendering with a shared plugin, wrap every field, and customize button labels. The same pattern can bind Mantine inputs in an external project.
 
-[Interactive demo](https://sajinael98.github.io/autoforma-react/?path=/docs/examples-custom-renderers-and-ui-configuration--docs) · [Example source](../src/stories/V2/examples/UiOverrides.tsx)
+[Interactive demo](https://sajinael98.github.io/autoforma-react/#/ui-overrides) · [Example source](../website/src/examples/UiOverrides.tsx)
 
 Enter a customer name and submit with Save customer. Clear the name to see the accessible validation error in the custom renderer.
 
@@ -497,4 +497,8 @@ Use a plugin to adapt your UI library without importing that UI library into Aut
 
 Schema updates are for presentation (options, labels, visibility, readonly and metadata), not changing field identity, data types, children, or compiled validation rules. Use onFieldChange for data changes; conditional rules use rules.when. Implement actual request cancellation in your application and pass the provided AbortSignal to fetch; stale results are ignored.
 
-For exhaustive contracts and lifecycle details see [API references](https://sajinael98.github.io/autoforma-react/?path=/docs/api-form-and-factory--docs), [architecture](../ARCHITECTURE.md), and [migration](../MIGRATION.md).
+For exhaustive contracts and lifecycle details see [API references](https://sajinael98.github.io/autoforma-react/#/form-api), [architecture](../ARCHITECTURE.md), and [migration](../MIGRATION.md).
+
+## Mantine integration
+
+Use the [Mantine example](https://sajinael98.github.io/autoforma-react/#/mantine) for a complete Mantine TextInput integration. The example source is [MantineForm.tsx](../website/src/examples/MantineForm.tsx). Mantine is a documentation and optional application dependency, not a library runtime peer.

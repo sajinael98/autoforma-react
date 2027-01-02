@@ -1,6 +1,7 @@
 node_modules
 dist
-storybook-static
+website/dist
+website/node_modules
 .git
 demo
 vite.demo.config.ts

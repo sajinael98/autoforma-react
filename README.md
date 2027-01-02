@@ -1,3 +1,5 @@
+<p align="center"><img alt="AutoForma" width="260" src="https://raw.githubusercontent.com/sajinael98/autoforma-react/master/website/public/brand/wordmark.svg" /></p>
+
 # AutoForma React 2
 
 A model-driven, UI-framework-independent React form engine built on React Hook Form. Designed and maintained for use as a standalone library, including large enterprise forms.
@@ -178,20 +180,20 @@ Dynamic schema updates use `dependsOn` and `updateFieldSchema`. The handler rece
 
 ## Documentation
 
-Start Storybook locally with `npm run storybook`. The [live documentation](https://sajinael98.github.io/autoforma-react/) contains step-by-step guides, API references and one interactive, fully copyable example per feature.
+Run `npm ci --prefix website` and `npm run docs` for the local React + Mantine documentation site. The [live documentation](https://sajinael98.github.io/autoforma-react/) contains step-by-step guides, API references and one interactive, fully copyable example per feature.
 
-- [Getting started](https://sajinael98.github.io/autoforma-react/?path=/docs/guide-getting-started--docs)
+- [Getting started](https://sajinael98.github.io/autoforma-react/#/getting-started)
 - [Complete usage guide](https://github.com/sajinael98/autoforma-react/blob/master/docs/USAGE.md)
-- [All examples](https://sajinael98.github.io/autoforma-react/?path=/docs/examples-overview--docs)
-- [Basic product form](https://sajinael98.github.io/autoforma-react/?path=/docs/examples-basic-product-form--docs)
-- [Built-in fields](https://sajinael98.github.io/autoforma-react/?path=/docs/examples-built-in-fields--docs)
-- [Nested objects and arrays](https://sajinael98.github.io/autoforma-react/?path=/docs/examples-nested-objects-and-arrays--docs)
-- [Validation and async rules](https://sajinael98.github.io/autoforma-react/?path=/docs/examples-validation-and-async-rules--docs)
-- [Edit forms and external save](https://sajinael98.github.io/autoforma-react/?path=/docs/examples-edit-forms-and-external-save--docs)
-- [Dependent fields and dynamic schema](https://sajinael98.github.io/autoforma-react/?path=/docs/examples-dependent-fields-and-dynamic-schema--docs)
-- [Custom fields and layouts](https://sajinael98.github.io/autoforma-react/?path=/docs/examples-custom-fields-and-layouts--docs)
-- [Direct AutoForm and form context](https://sajinael98.github.io/autoforma-react/?path=/docs/examples-direct-autoform-and-form-context--docs)
-- [Custom renderers and UI configuration](https://sajinael98.github.io/autoforma-react/?path=/docs/examples-custom-renderers-and-ui-configuration--docs)
+- [All examples](https://sajinael98.github.io/autoforma-react/#/examples)
+- [Basic product form](https://sajinael98.github.io/autoforma-react/#/product)
+- [Built-in fields](https://sajinael98.github.io/autoforma-react/#/built-in)
+- [Nested objects and arrays](https://sajinael98.github.io/autoforma-react/#/nested)
+- [Validation and async rules](https://sajinael98.github.io/autoforma-react/#/async)
+- [Edit forms and external save](https://sajinael98.github.io/autoforma-react/#/external-actions)
+- [Dependent fields and dynamic schema](https://sajinael98.github.io/autoforma-react/#/dependent-fields)
+- [Custom fields and layouts](https://sajinael98.github.io/autoforma-react/#/custom-plugin)
+- [Direct AutoForm and form context](https://sajinael98.github.io/autoforma-react/#/context)
+- [Custom renderers and UI configuration](https://sajinael98.github.io/autoforma-react/#/ui-overrides)
 
 - [Architecture and engine walkthrough](ARCHITECTURE.md)
 - [Migration](MIGRATION.md)
@@ -207,9 +209,9 @@ npm test
 npm run benchmark
 npx playwright install chromium
 npm run test:browser
-npm run test:stories
-npm run build-storybook
-npm run test:storybook
+npm ci --prefix website
+npm run build:docs
+npm run test:docs
 npm pack --dry-run
 npm pack
 ```
@@ -225,7 +227,7 @@ The original microbenchmark measures synthetic engine operations, not browser in
 - [Readable engine refactor measurements](benchmarks/results/readable-engine-review.md)
 - [Repeated native row removal comparison](benchmarks/results/native-row-reindex-rc.3.md)
 - [Separate React profiling diagnostic](benchmarks/results/profile-2.0.0-rc.2.md)
-- [Performance documentation](https://sajinael98.github.io/autoforma-react/?path=/docs/performance-benchmarks--docs)
+- [Performance documentation](https://sajinael98.github.io/autoforma-react/#/performance)
 
 The benchmark measures 10–1,000 rendered inputs across five engines, validates submitted values and required-field rejection, and separately exercises AutoForma's nested arrays and lifecycle stress. The baseline exposes both strengths and slower large-form submission/row removal. It is not evidence of universal superiority. Automated checks exercise React 18/19, Chromium, Firefox and WebKit, and enforce production dependency audit, test coverage and coarse performance guardrails.
 

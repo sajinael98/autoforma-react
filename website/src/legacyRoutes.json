@@ -1,0 +1,22 @@
+{
+  "guide-introduction--docs": "introduction",
+  "guide-getting-started--docs": "getting-started",
+  "guide-schema-and-values--docs": "schema",
+  "guide-validation-and-lifecycle--docs": "validation",
+  "guide-dependencies-and-field-changes--docs": "dependencies",
+  "guide-plugins-and-custom-renderers--docs": "plugins",
+  "api-field-schema--docs": "field-schema",
+  "api-form-and-factory--docs": "form-api",
+  "api-ui-configuration-and-plugins--docs": "ui-api",
+  "performance-benchmarks--docs": "performance",
+  "examples-overview--docs": "examples",
+  "examples-basic-product-form--docs": "product",
+  "examples-built-in-fields--docs": "built-in",
+  "examples-nested-objects-and-arrays--docs": "nested",
+  "examples-validation-and-async-rules--docs": "async",
+  "examples-edit-forms-and-external-save--docs": "external-actions",
+  "examples-dependent-fields-and-dynamic-schema--docs": "dependent-fields",
+  "examples-custom-fields-and-layouts--docs": "custom-plugin",
+  "examples-direct-autoform-and-form-context--docs": "context",
+  "examples-custom-renderers-and-ui-configuration--docs": "ui-overrides"
+}

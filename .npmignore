@@ -1,5 +1,5 @@
 # The package.json files allowlist controls the published artifact.
 tests
 demo
-.storybook
+website
 .github

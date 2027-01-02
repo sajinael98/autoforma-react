@@ -55,4 +55,4 @@ Submission validates once per in-flight operation and returns submitted, invalid
 
 ## Maintenance
 
-Treat public types, exports, documented behavior and defaults as API. Add regressions for bug fixes. New features require working Storybook examples and release notes. Keep private local demos outside version control and package artifacts. Publish only checked tarballs.
+Treat public types, exports, documented behavior and defaults as API. Add regressions for bug fixes. New features require working documentation examples and release notes. Keep private local demos outside version control and package artifacts. Publish only checked tarballs.
