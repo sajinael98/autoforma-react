@@ -1,5 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
-import * as Forms from './V2/Forms.stories';
+import { Meta } from '@storybook/addon-docs/blocks';
 
 <Meta title="Guide/Plugins and custom renderers" />
 
@@ -37,4 +36,7 @@ Register with createAutoForma or the plugins form prop. For a data renderer use 
 
 Plugin schema hooks and defaults must be pure; value validators may be asynchronous. Never rely on a UI state or a plugin's validator for backend authorization.
 
-<Canvas of={Forms.CustomPlugin} />
+## Complete runnable examples
+
+- <a href="./?path=/docs/examples-custom-fields-and-layouts--docs" target="_top">Custom fields and layouts</a>
+- <a href="./?path=/docs/examples-custom-renderers-and-ui-configuration--docs" target="_top">Custom renderers and UI configuration</a>

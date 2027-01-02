@@ -7,12 +7,44 @@ A model-driven, UI-framework-independent React form engine built on React Hook F
 ## Installation
 
 ```bash
-npm install ./autoforma-react-2.0.0-rc.2.tgz
-# After publication:
-# npm install autoforma-react@next
+npm install autoforma-react@next react-hook-form
 ```
 
 Peer requirements: React and React DOM 18–19, React Hook Form 7.79+ (7.x). Node 24 for development. No Mantine, Corevia, Refine or other design system is required.
+
+## Quick start
+
+Create a React + TypeScript application, install the package, copy the component below into `src/App.tsx`, and run your development server. No UI framework is required.
+
+```tsx
+import { useState } from "react";
+import { createAutoForma } from "autoforma-react";
+
+interface Product {
+  name: string;
+  price: number | null;
+  active: boolean;
+}
+
+const ProductForm = createAutoForma<Product>();
+const schema = ProductForm.defineSchema([
+  { name: "name", type: "text", label: "Product name", required: true },
+  { name: "price", type: "number", label: "Price", required: true, rules: { min: 0 } },
+  { name: "active", type: "checkbox", label: "Active", initialValue: true },
+]);
+
+export default function ProductExample() {
+  const [submitted, setSubmitted] = useState<Product | null>(null);
+  return (
+    <div className="autoforma-example">
+      <ProductForm.Form schema={schema} onSubmit={setSubmitted} />
+      {submitted && <pre aria-label="Submitted values">{JSON.stringify(submitted, null, 2)}</pre>}
+    </div>
+  );
+}
+```
+
+The schema declares the form structure and rules. AutoForma manages the state; your onSubmit callback receives the typed model. Replace the example state update with your own persistence service. For standalone usage, see [the complete usage guide](https://github.com/sajinael98/autoforma-react/blob/master/docs/USAGE.md).
 
 ## Model-driven API
 
@@ -146,7 +178,20 @@ Dynamic schema updates use `dependsOn` and `updateFieldSchema`. The handler rece
 
 ## Documentation
 
-Start the version-matched Storybook locally with `npm run storybook`. It includes a guide, field/form/plugin API references, interactive v2 examples. Public hosted documentation at [GitHub Pages](https://sajinael98.github.io/autoforma-react/) may show an earlier release until the new Storybook is deployed.
+Start Storybook locally with `npm run storybook`. The [live documentation](https://sajinael98.github.io/autoforma-react/) contains step-by-step guides, API references and one interactive, fully copyable example per feature.
+
+- [Getting started](https://sajinael98.github.io/autoforma-react/?path=/docs/guide-getting-started--docs)
+- [Complete usage guide](https://github.com/sajinael98/autoforma-react/blob/master/docs/USAGE.md)
+- [All examples](https://sajinael98.github.io/autoforma-react/?path=/docs/examples-overview--docs)
+- [Basic product form](https://sajinael98.github.io/autoforma-react/?path=/docs/examples-basic-product-form--docs)
+- [Built-in fields](https://sajinael98.github.io/autoforma-react/?path=/docs/examples-built-in-fields--docs)
+- [Nested objects and arrays](https://sajinael98.github.io/autoforma-react/?path=/docs/examples-nested-objects-and-arrays--docs)
+- [Validation and async rules](https://sajinael98.github.io/autoforma-react/?path=/docs/examples-validation-and-async-rules--docs)
+- [Edit forms and external save](https://sajinael98.github.io/autoforma-react/?path=/docs/examples-edit-forms-and-external-save--docs)
+- [Dependent fields and dynamic schema](https://sajinael98.github.io/autoforma-react/?path=/docs/examples-dependent-fields-and-dynamic-schema--docs)
+- [Custom fields and layouts](https://sajinael98.github.io/autoforma-react/?path=/docs/examples-custom-fields-and-layouts--docs)
+- [Direct AutoForm and form context](https://sajinael98.github.io/autoforma-react/?path=/docs/examples-direct-autoform-and-form-context--docs)
+- [Custom renderers and UI configuration](https://sajinael98.github.io/autoforma-react/?path=/docs/examples-custom-renderers-and-ui-configuration--docs)
 
 - [Architecture](ARCHITECTURE.md)
 - [Migration](MIGRATION.md)

@@ -18,3 +18,8 @@ Renderer priority is exact indexed name, normalized name, then field type. Later
 Custom renderers receive fieldSchema and control; the name is the full resolved runtime path. Use Controller or useController with its control, attach accessible labels and show field errors. Keep readonly behavior consistent; do not drop readonly values from RHF by disabling the Controller itself.
 
 Use getChildSchema(fieldSchema) for custom object and layout renderers, and getChildSchema(fieldSchema, rowIndex) for an array row. Use getContainerErrorPath to subscribe to container-level errors without overwriting the child error tree.
+
+## Complete runnable examples
+
+- <a href="./?path=/docs/examples-custom-renderers-and-ui-configuration--docs" target="_top">Custom renderers and UI configuration</a>
+- <a href="./?path=/docs/examples-custom-fields-and-layouts--docs" target="_top">Custom fields and layouts</a>

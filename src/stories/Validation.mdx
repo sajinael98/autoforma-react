@@ -1,5 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
-import * as Forms from './V2/Forms.stories';
+import { Meta } from '@storybook/addon-docs/blocks';
 
 <Meta title="Guide/Validation and lifecycle" />
 
@@ -31,5 +30,7 @@ if (result?.status === "submitted") {
 
 Concurrent submissions reuse an in-flight promise. Reset through the typed runtime cancels obsolete asynchronous validation before the save callback begins. A save already in progress cannot be undone by reset. Unexpected failures reject the promise and can trigger onSubmitError; handle the rejection in external actions.
 
-<Canvas of={Forms.AsyncValidation} />
-<Canvas of={Forms.ExternalActionsAndReadonly} />
+## Complete runnable examples
+
+- <a href="./?path=/docs/examples-validation-and-async-rules--docs" target="_top">Validation and async rules</a>
+- <a href="./?path=/docs/examples-edit-forms-and-external-save--docs" target="_top">Edit forms and external save</a>

@@ -1,0 +1,21 @@
+import { Meta, Canvas, Source } from '@storybook/addon-docs/blocks';
+import * as Forms from './Forms.stories';
+import { sources } from './exampleSources';
+
+<Meta title="Examples/Validation and async rules" />
+
+# Validation and async rules
+
+Combine declarative rules, a required-message override, and async application validators. A checkbox must be explicitly validated when acceptance is mandatory.
+
+## Live example
+
+Enter taken as the username, accept the terms and submit. Replace it with available and submit again.
+
+<Canvas of={Forms.AsyncValidation} sourceState="none" />
+
+## Complete source code
+
+Copy this component into a React + TypeScript project with `autoforma-react@next` and `react-hook-form` installed. Render the default export in your application. Example styling on this page is documentation-only.
+
+<Source code={sources.asyncValidation} language="tsx" />

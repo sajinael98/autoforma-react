@@ -1,5 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
-import * as Forms from './V2/Forms.stories';
+import { Meta } from '@storybook/addon-docs/blocks';
 
 <Meta title="Guide/Schema and values" />
 
@@ -32,5 +31,8 @@ Layout groups and custom layouts are transparent to values. The compiler checks 
 - readonly is inherited from the form and ancestors. Built-in inputs preserve readonly values; custom controls must implement readonly.
 - visible: false hides a field without deleting its value. Hidden fields can still validate.
 
-<Canvas of={Forms.NestedCollections} />
-<Canvas of={Forms.ExternalActionsAndReadonly} />
+## Complete runnable examples
+
+- <a href="./?path=/docs/examples-built-in-fields--docs" target="_top">Built-in fields</a>
+- <a href="./?path=/docs/examples-nested-objects-and-arrays--docs" target="_top">Nested objects and arrays</a>
+- <a href="./?path=/docs/examples-edit-forms-and-external-save--docs" target="_top">Edit forms and external save</a>

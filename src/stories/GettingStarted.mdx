@@ -1,47 +1,64 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Source } from '@storybook/addon-docs/blocks';
 import * as Forms from './V2/Forms.stories';
+import { sources } from './V2/exampleSources';
 
 <Meta title="Guide/Getting started" />
 
 # Getting started
 
-Install the release candidate locally until it is published.
+AutoForma React 2 is a headless, schema-driven form engine. Start in an existing React + TypeScript project or create a new one with Vite.
+
+## Install
 
 ```bash
-npm install ./autoforma-react-2.0.0-rc.2.tgz
-# After the prerelease is published:
-npm install autoforma-react@next
+npm create vite@latest my-app -- --template react-ts
+cd my-app
+npm install
+npm install autoforma-react@next react-hook-form
+npm run dev
 ```
 
-React and React DOM 18–19 and React Hook Form 7.79+ (7.x) are required peer dependencies. The library exports ESM and TypeScript declarations.
+Already have a React app? Run only the library install command. React and React DOM 18–19 and React Hook Form 7.79+ (7.x) are required peers. The `next` npm dist-tag points to the v2 release candidate. No additional CSS, provider, Mantine, or backend framework is required.
 
-```tsx
-import { createAutoForma } from "autoforma-react";
+## Your first form
 
-interface Customer {
-  name: string;
-  active: boolean;
-}
+1. Define the TypeScript model which will hold the form values.
+2. Create the model-bound factory outside the React component.
+3. Use its defineSchema method to describe the inputs, labels, defaults, and validation.
+4. Render the factory's Form and handle typed onSubmit values in your application.
 
-const CustomerForm = createAutoForma<Customer>();
-const schema = CustomerForm.defineSchema([
-  { type: "text", name: "name", label: "Name", required: true },
-  { type: "checkbox", name: "active", label: "Active", initialValue: true },
-]);
+Replace `src/App.tsx` with the complete source below. The default export is a runnable component.
 
-export function CustomerEditor() {
-  return (
-    <CustomerForm.Form
-      schema={schema}
-      onSubmit={async customer => {
-        console.log(customer.name, customer.active);
-        // Call your own persistence service here.
-      }}
-    />
-  );
+<Canvas of={Forms.BasicProduct} sourceState="none" />
+<Source code={sources.product} language="tsx" />
+
+## What happens when you submit?
+
+The library checks the schema, manages inputs using one React Hook Form instance, and validates the data. The onSubmit callback receives the typed object. Try entering Coffee and 15 above:
+
+```json
+{
+  "name": "Coffee",
+  "price": 15,
+  "active": true
 }
 ```
 
-Define immutable schemas, factory instances and shared plugin configuration outside rendering whenever possible. The factory checks names and compatible field types; the model does not generate the runtime schema automatically.
+Replace setSubmitted with an async function calling your own API. The library does not call an API automatically. If native rendering is not suitable for your application, use plugins or uiConfig to integrate your own controls.
 
-<Canvas of={Forms.BuiltInFields} />
+## Choose the right API
+
+- `createAutoForma<T>()`: reuse model-bound schemas, validators, field changes, context and plugins.
+- `AutoForm<T>`: render a typed form directly without creating a factory.
+- `TypedFormRef<T>`: submit, reset, read or update values through an external toolbar.
+- `useAutoFormContext<T>()`: access the same form runtime inside descendants.
+
+Keep immutable schemas, factory instances and shared plugin configuration stable outside rendering whenever possible. TypeScript describes the data contract; it does not generate the runtime schema automatically.
+
+## Next steps
+
+- <a href="./?path=/docs/examples-overview--docs" target="_top">Explore all live examples with complete code</a>.
+- <a href="./?path=/docs/examples-edit-forms-and-external-save--docs" target="_top">Build application-owned Create/Edit pages</a>.
+- <a href="./?path=/docs/examples-custom-renderers-and-ui-configuration--docs" target="_top">Integrate a custom UI design system</a>.
+
+For the full prop and type contracts, open the API section.
