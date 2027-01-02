@@ -28,11 +28,10 @@ jobs:
       - run: npm audit --omit=dev --audit-level=high
       - run: npm test
       - run: npm run test:coverage
-      - run: npm run test:stories
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
-      - run: npm run build-storybook
-      - run: npm run test:storybook
+      - run: npm ci --prefix website
+      - run: npm run build:docs
       - run: npm run test:docs
       - name: Install isolated performance harness
         run: npm ci --prefix benchmarks

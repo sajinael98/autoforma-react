@@ -1,5 +1,0 @@
-{
-  "extends": "./tsconfig.json",
-  "compilerOptions": { "noEmit": true, "declaration": false, "types": ["node", "vite/client"] },
-  "include": ["src/stories/**/*.stories.tsx", ".storybook/**/*.ts", ".storybook/**/*.tsx", "vite.config.ts"]
-}

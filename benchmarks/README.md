@@ -72,7 +72,7 @@ Environment overrides: BENCH_ENGINES, BENCH_SIZES, BENCH_REPEAT, BENCH_TYPING, B
 
 [AutoForma performance workflow](../.github/workflows/performance.yml) runs the AutoForma correctness smoke and broad resource/latency guardrails on engine, benchmark or package changes; a manual full comparison uploads the results and a summary. The publish workflow also requires the smoke suite before an npm publication is possible. Guardrails are deliberately broad so noisy shared CI machines do not block releases for trivial timing variations; they reject severe regressions and incorrect outputs, not a competitor ranking. Review full trends on comparable hardware before tightening the thresholds.
 
-The main CI covers React 18 and 19 on Chromium, Playwright Firefox and WebKit (WebKit is not a certification of Safari), production npm audit, Node test coverage, and the existing integration/Storybook suites. Coverage of Node-executed emitted JS is not whole-project/browser coverage. The comparative packages are not part of AutoForma's runtime or its production audit scope.
+The main CI covers React 18 and 19 on Chromium, Playwright Firefox and WebKit (WebKit is not a certification of Safari), production npm audit, Node test coverage, and the existing integration/documentation suites. Coverage of Node-executed emitted JS is not whole-project/browser coverage. The comparative packages are not part of AutoForma's runtime or its production audit scope.
 
 ## Interpretation
 

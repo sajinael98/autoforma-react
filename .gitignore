@@ -23,8 +23,7 @@ dist-ssr
 *.sln
 *.sw?
 
-*storybook.log
-storybook-static
+website/dist
 
 *.tgz
 coverage/
