@@ -26,6 +26,7 @@ jobs:
         run: node -e 'if (!/^2\.\d+\.\d+-rc\.\d+$/.test(require("./package.json").version)) process.exit(1)'
       - run: npm run typecheck
       - run: npm audit --omit=dev --audit-level=high
+      - run: npm audit --audit-level=high
       - run: npm test
       - run: npm run test:coverage
       - run: npx playwright install --with-deps chromium
