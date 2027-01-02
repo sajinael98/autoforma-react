@@ -68,4 +68,12 @@ jobs:
           name: npm-package
           path: release
       - name: Publish exactly the tested tarball as next
-        run: npm publish release/*.tgz --tag next --ignore-scripts
+        shell: bash
+        run: |
+          shopt -s nullglob
+          packages=(./release/*.tgz)
+          if (( ${#packages[@]} != 1 )); then
+            echo "Expected exactly one verified release tarball" >&2
+            exit 1
+          fi
+          npm publish "${packages[0]}" --tag next --ignore-scripts
