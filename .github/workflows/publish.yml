@@ -27,6 +27,7 @@ jobs:
       - run: npm run typecheck
       - run: npm audit --omit=dev --audit-level=high
       - run: npm test
+      - run: npm run test:coverage
       - run: npm run test:stories
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser

@@ -87,7 +87,10 @@ try {
   await page.goto(base + "/iframe.html?id=performance-benchmarks--docs&viewMode=docs");
   await page.getByRole("heading", { name: "Performance and quality", exact: true }).waitFor({ timeout: 20000 });
   await page.getByRole("link", { name: "Raw benchmark observations", exact: true }).waitFor({ timeout: 20000 });
-  console.log("Verified performance docs");
+  for (const name of ["Large-form comparison", "Nested array benchmark", "React profiling diagnostic"]) {
+    await page.getByRole("table", { name, exact: true }).waitFor({ state: "visible", timeout: 20000 });
+  }
+  console.log("Verified performance docs and comparison tables");
   for (const { id, title } of examples) {
     await page.goto(base + "/iframe.html?id=" + id + "&viewMode=docs");
     await page.getByRole("heading", { name: title, exact: true }).waitFor({ timeout: 20000 });

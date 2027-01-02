@@ -10,13 +10,16 @@ Measured browser baseline for **AutoForma React 2.0.0-rc.2**. These results desc
 
 Median milliseconds (lower is better) for 1,000 rendered, required text fields. Heap is incremental live JavaScript heap after forced garbage collection; bundle is the complete production workload, including React and its renderer.
 
-| Engine | Ready (ms) | Input (ms) | Valid submit (ms) | Heap (MiB) | Gzip (KiB) |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| AutoForma 2.0.0-rc.2 | 257.9 | 35.8 | 740.1 | 9.0 | 76.5 |
-| React Hook Form 7.79.0 | 193.3 | 25.1 | 13.6 | 2.6 | 67.8 |
-| RJSF 6.11.1 | 350.0 | 67.6 | 366.6 | 7.1 | 184.6 |
-| Formily 2.3.7 | 1,166.6 | 35.7 | 188.9 | 29.4 | 95.2 |
-| SurveyJS 3.6.0 | 3,699.3 | 49.9 | 154.4 | 41.9 | 651.5 |
+<table aria-label="Large-form comparison">
+  <thead><tr><th scope="col">Engine</th><th scope="col">Ready (ms)</th><th scope="col">Input (ms)</th><th scope="col">Valid submit (ms)</th><th scope="col">Heap (MiB)</th><th scope="col">Gzip (KiB)</th></tr></thead>
+  <tbody>
+    <tr><td>AutoForma 2.0.0-rc.2</td><td>257.9</td><td>35.8</td><td>740.1</td><td>9.0</td><td>76.5</td></tr>
+    <tr><td>React Hook Form 7.79.0</td><td>193.3</td><td>25.1</td><td>13.6</td><td>2.6</td><td>67.8</td></tr>
+    <tr><td>RJSF 6.11.1</td><td>350.0</td><td>67.6</td><td>366.6</td><td>7.1</td><td>184.6</td></tr>
+    <tr><td>Formily 2.3.7</td><td>1,166.6</td><td>35.7</td><td>188.9</td><td>29.4</td><td>95.2</td></tr>
+    <tr><td>SurveyJS 3.6.0</td><td>3,699.3</td><td>49.9</td><td>154.4</td><td>41.9</td><td>651.5</td></tr>
+  </tbody>
+</table>
 
 AutoForma had the shortest median ready time among the four schema-driven adapters at this size, but the slowest valid submission in this workload. React Hook Form is a lower-level reference, not a schema-form competitor. SurveyJS uses its standard stylesheet; Formily uses a minimal native input renderer. Features and visual presentation are not equivalent.
 
@@ -24,10 +27,13 @@ AutoForma had the shortest median ready time among the four schema-driven adapte
 
 One measured trial per size, four editable fields per row.
 
-| Rows | Ready (ms) | Add (ms) | Remove first row (ms) | Submit (ms) |
-| ---: | ---: | ---: | ---: | ---: |
-| 100 | 626.0 | 216.9 | 545.3 | 87.3 |
-| 500 | 1,653.5 | 642.3 | 3,462.5 | 481.1 |
+<table aria-label="Nested array benchmark">
+  <thead><tr><th scope="col">Rows</th><th scope="col">Ready (ms)</th><th scope="col">Add (ms)</th><th scope="col">Remove first row (ms)</th><th scope="col">Submit (ms)</th></tr></thead>
+  <tbody>
+    <tr><td>100</td><td>626.0</td><td>216.9</td><td>545.3</td><td>87.3</td></tr>
+    <tr><td>500</td><td>1,653.5</td><td>642.3</td><td>3,462.5</td><td>481.1</td></tr>
+  </tbody>
+</table>
 
 All output and invalid-input correctness checks passed. Large-array deletion is a priority for improvement.
 
@@ -35,13 +41,16 @@ All output and invalid-input correctness checks passed. Large-array deletion is 
 
 A separate profiling build at 500 fields recorded three fresh contexts per engine and three edits per context. Median React render duration and commit count per input event:
 
-| Engine | Commits | Render duration (ms) |
-| --- | ---: | ---: |
-| AutoForma | 1 | 0.6 |
-| React Hook Form | 0 | 0.0 |
-| RJSF | 1 | 34.1 |
-| Formily | 1 | 0.6 |
-| SurveyJS | 1 | 1.5 |
+<table aria-label="React profiling diagnostic">
+  <thead><tr><th scope="col">Engine</th><th scope="col">Commits</th><th scope="col">Render duration (ms)</th></tr></thead>
+  <tbody>
+    <tr><td>AutoForma</td><td>1</td><td>0.6</td></tr>
+    <tr><td>React Hook Form</td><td>0</td><td>0.0</td></tr>
+    <tr><td>RJSF</td><td>1</td><td>34.1</td></tr>
+    <tr><td>Formily</td><td>1</td><td>0.6</td></tr>
+    <tr><td>SurveyJS</td><td>1</td><td>1.5</td></tr>
+  </tbody>
+</table>
 
 React commits are not counts of individual component renders. Uncontrolled inputs can update without commits. This separate build adds profiling overhead; compare its diagnostics only, not its timings or bundle sizes with the ordinary production results.
 
