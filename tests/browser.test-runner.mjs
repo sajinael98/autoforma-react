@@ -53,6 +53,43 @@ try {
     assert.equal(await page.getByLabel("Price: A").count(), 0);
   });
 
+  await scenario("native array rows preserve scalar DOM identity and current paths after reindexing", async () => {
+    await page.evaluate(() => {
+      window.rowChanges = [];
+      renderV2({
+        schema: [{ type: "array", name: "rows", label: "Rows", fields: [
+          { type: "text", name: "code", label: "Code", required: true },
+          { type: "number", name: "quantity", label: "Quantity" },
+          { type: "checkbox", name: "active", label: "Active" },
+        ] }],
+        values: { rows: [
+          { id: 1, code: "first", quantity: 1, active: false },
+          { id: 2, code: "second", quantity: 2, active: true },
+          { id: 3, code: "third", quantity: 3, active: false },
+        ] },
+        onFieldChange: { "rows.code": ({ path, value }) => rowChanges.push([path, value]) },
+      }, "native-row-identity");
+    });
+    await page.locator('input[name="rows.2.code"]').waitFor();
+    await page.evaluate(() => {
+      window.survivingInput = document.querySelector('input[name="rows.1.code"]');
+      formRef.current.setError("rows.1.code", { type: "server", message: "Second row error" });
+    });
+    await page.getByText("Second row error", { exact: true }).waitFor();
+    await page.getByRole("button", { name: "Remove", exact: true }).first().click();
+    await page.waitForFunction(() => document.querySelector('input[name="rows.0.code"]')?.value === "second");
+    assert.equal(await page.evaluate(() => survivingInput === document.querySelector('input[name="rows.0.code"]')), true);
+    assert.equal(await page.locator('input[name="rows.0.quantity"]').inputValue(), "2");
+    assert.equal(await page.locator('input[name="rows.0.active"]').isChecked(), true);
+    assert.equal(await page.evaluate(() => formRef.current.getFieldState("rows.0.code").error?.message), "Second row error");
+    await page.locator('input[name="rows.0.code"]').fill("edited");
+    assert.deepEqual(await page.evaluate(() => formRef.current.getValues().rows), [
+      { id: 2, code: "edited", quantity: 2, active: true },
+      { id: 3, code: "third", quantity: 3, active: false },
+    ]);
+    assert.deepEqual(await page.evaluate(() => rowChanges.at(-1)), ["rows.0.code", "edited"]);
+  });
+
   await scenario("async schema update discards stale response and reports failures", async () => {
     await page.evaluate(() => {
       window.aborted = 0; window.failed = [];

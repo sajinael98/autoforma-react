@@ -1,6 +1,6 @@
 # AutoForma React v2 — Usage guide
 
-This guide targets the published 2.0.0-rc.2 release candidate. The [interactive documentation](https://sajinael98.github.io/autoforma-react/) runs the same examples. No knowledge of Corevia, Mantine or Refine is required.
+This guide targets the 2.0.0-rc.3 release candidate. The [interactive documentation](https://sajinael98.github.io/autoforma-react/) runs the same examples. No knowledge of Corevia, Mantine or Refine is required.
 
 ## Installation and mental model
 
@@ -12,7 +12,7 @@ npm install autoforma-react@next react-hook-form
 npm run dev
 ```
 
-For an existing React project, install only the library and React Hook Form. React/React DOM 18–19 and RHF 7.79+ (7.x) are peers. To pin this release candidate, install `autoforma-react@2.0.0-rc.2`. The library is an ESM package with TypeScript declarations.
+For an existing React project, install only the library and React Hook Form. React/React DOM 18–19 and RHF 7.79+ (7.x) are peers. To pin this release candidate, install `autoforma-react@2.0.0-rc.3`. The library is an ESM package with TypeScript declarations.
 
 1. Define a TypeScript model for the form data.
 2. Define the runtime schema (input types, names, labels, defaults, and rules). A TS interface is not a runtime schema.

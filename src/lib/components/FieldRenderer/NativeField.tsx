@@ -2,9 +2,10 @@ import { Controller, useFieldArray, useFormState } from "react-hook-form";
 import { memo, useId, useMemo } from "react";
 import type { AnyFieldSchema } from "../../types/form.types.js";
 import { useFormConfig } from "../FormGenerator/FormConfigContext.js";
-import { generateInitialValues, getChildSchema, isLayoutField } from "../../utils/formHelpers.js";
+import { generateInitialValues, getChildSchema, isLayoutField, lookupPath } from "../../utils/formHelpers.js";
 import { getContainerErrorPath } from "../../utils/validation.js";
-import SchemaRenderer from "../SchemaRenderer/SchemaRenderer.js";
+import SchemaRenderer, { renderSchemaFields } from "../SchemaRenderer/SchemaRenderer.js";
+import { findCustomRenderer } from "./ResolvedField.js";
 import { NativeInput } from "./NativeInput.js";
 import type { FieldProps } from "./types.js";
 
@@ -23,10 +24,19 @@ const ArrayRow = memo(function ArrayRow({ fieldSchema, index, remove }: {
   remove: (index: number) => void;
 }) {
   const schema = useChildSchema(fieldSchema, index);
-  const { uiConfig } = useFormConfig();
+  const { uiConfig, updateFieldSchema } = useFormConfig();
+  // RHF row IDs identify data rows, while native scalar names change when a row moves.
+  // Retain those controllers; nested arrays, custom renderers, wrappers and dynamic fields
+  // keep path-based keys because their own state may depend on the previous path.
+  const relativeFields = fieldSchema.fields ?? [];
+  const fieldKey = (field: AnyFieldSchema, childIndex: number) => {
+    const pathBound = field.type === "array" || field.type === "object" || isLayoutField(field) ||
+      uiConfig?.fieldWrapper || findCustomRenderer(field, uiConfig) || lookupPath(updateFieldSchema, field.name);
+    return pathBound ? `path:${field.name}` : `row:${relativeFields[childIndex].name}`;
+  };
   return (
     <div className="autoforma-array-row">
-      <SchemaRenderer schema={schema} />
+      {renderSchemaFields(schema, Boolean(fieldSchema.readonly), fieldKey)}
       {!fieldSchema.readonly && <button type="button" onClick={() => remove(index)}>{uiConfig?.labels?.remove ?? "Remove"}</button>}
     </div>
   );

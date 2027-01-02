@@ -43,7 +43,7 @@ The core never imports a design system or backend framework. Consumer-owned plug
 
 ## Performance design
 
-The schema compiler and plugin registry are memoized by immutable configuration identity. Static fields do not create dependency watchers. Dynamic fields subscribe to computed dependency maps; stale async results are discarded. Container error and dirty/submitting subscriptions are isolated. RHF row IDs provide stable React keys when collections change. Memoized rows avoid extra rendering when unchanged props are reused. Exact path lookups and flat path access skip unnecessary normalization or segment allocation.
+The schema compiler and plugin registry are memoized by immutable configuration identity. Static fields do not create dependency watchers. Dynamic fields subscribe to computed dependency maps; stale async results are discarded. Container error and dirty/submitting subscriptions are isolated. RHF row IDs provide stable React keys when collections change. Memoized rows avoid extra rendering when unchanged props are reused. Static native scalar fields retain their React identity when a row is reindexed; actual RHF paths still change. Nested containers, dynamic fields, custom renderers and wrappers stay keyed by path so path-bound lifecycle state is never silently reused. Exact path lookups and flat path access skip unnecessary normalization or segment allocation.
 
 Do not recreate large schema/configuration objects or handler maps at every render; keep them immutable. Benchmark real workload, not only synthetic engine operations. Built-in arrays render every row; virtualization is a consumer renderer responsibility.
 
