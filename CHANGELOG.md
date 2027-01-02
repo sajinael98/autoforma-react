@@ -5,6 +5,7 @@
 - Replaced Storybook with a responsive React + Mantine documentation website with a standalone AutoForma brand, searchable guides, API reference, live examples, code copy, theme switching, legacy-link migration and performance documentation.
 - Kept the published library API and npm version unchanged. Mantine and website dependencies are isolated in the private website project.
 - Replaced Storybook interaction gates with production-site Playwright checks.
+- Updated the root and website Vite development dependency to a patched release and added website dependency auditing in the build, release and Pages gates.
 
 
 ## 2.0.0-rc.3 — release candidate

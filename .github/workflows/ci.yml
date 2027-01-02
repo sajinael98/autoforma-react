@@ -22,6 +22,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
       - run: npm ci --prefix website
+      - run: npm audit --prefix website --audit-level=high
       - run: npm run build:docs
       - run: npm run test:docs
       - run: mkdir -p release && npm pack --pack-destination release
