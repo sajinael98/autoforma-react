@@ -36,4 +36,3 @@ TypedFormRef exposes RHF methods except handleSubmit, plus submit(), which retur
 
 Use useAutoFormContext or the factory context hook for the same runtime inside descendants. The exported RHF useFormContext is a lower-level hook and its raw reset is not the cancellation-aware typed reset. Subscribe with useFormState or useWatch rather than watching the whole form unnecessarily.
 
-FormGenerator stays available as a lower-level compatibility adapter. Its asForm defaults to false; it does not automatically compile the v2 schema rules or plugin registry.

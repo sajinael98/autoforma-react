@@ -146,7 +146,7 @@ Dynamic schema updates use `dependsOn` and `updateFieldSchema`. The handler rece
 
 ## Documentation
 
-Start the version-matched Storybook locally with `npm run storybook`. It includes a guide, field/form/plugin API references, interactive v2 examples and a separately labeled legacy section. Public hosted documentation at [GitHub Pages](https://sajinael98.github.io/autoforma-react/) may show an earlier release until the new Storybook is deployed.
+Start the version-matched Storybook locally with `npm run storybook`. It includes a guide, field/form/plugin API references, interactive v2 examples. Public hosted documentation at [GitHub Pages](https://sajinael98.github.io/autoforma-react/) may show an earlier release until the new Storybook is deployed.
 
 - [Architecture](ARCHITECTURE.md)
 - [Migration](MIGRATION.md)

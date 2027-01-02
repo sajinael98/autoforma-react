@@ -3,7 +3,7 @@ import "./preview.css";
 
 const preview: Preview = {
   parameters: {
-    options: { storySort: { order: ["Guide", "API", "Examples", "Legacy (FormGenerator)"] } },
+    options: { storySort: { order: ["Guide", "API", "Examples"] } },
     layout: "padded",
     controls: { matchers: { color: /(background|color)$/i, date: /Date$/i } },
     a11y: { test: "todo" },
