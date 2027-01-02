@@ -69,7 +69,7 @@
     "test:stories": "tsc -p tsconfig.storybook.json",
     "test:storybook": "vitest run --project storybook",
     "test:docs": "node scripts/verify-storybook-docs.mjs",
-    "test:coverage": "npm run build && node --test --experimental-test-coverage --test-coverage-include=\"dist/**/*.js\" tests/*.test.mjs",
+    "test:coverage": "npm run build && node --test --experimental-test-coverage --test-coverage-include=\"dist/**/*.js\" --test-coverage-lines=90 --test-coverage-branches=90 --test-coverage-functions=85 tests/*.test.mjs",
     "benchmark:browser": "npm run build && npm run build --prefix benchmarks && npm run run --prefix benchmarks"
   },
   "peerDependencies": {

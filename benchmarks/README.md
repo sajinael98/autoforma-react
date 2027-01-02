@@ -2,6 +2,14 @@
 
 A reproducible, isolated comparison of **a specific form workload**, not a claim that any engine is universally best.
 
+## Published baseline
+
+- [v2.0.0-rc.2 measured results](results/baseline-2.0.0-rc.2.md)
+- [Raw browser observations and environment](results/baseline-2.0.0-rc.2.json)
+- [Separate React profiling diagnostic](results/profile-2.0.0-rc.2.md) and [raw observations](results/profile-2.0.0-rc.2.json)
+
+The full local comparison completed all 20 flat-form cases without correctness failures. The 500-field AutoForma input-to-frame p95 (405.3 ms) exceeded the 350 ms guardrail on that host; the separate initial GitHub Actions smoke run passed. The guardrail is unchanged. The baseline is retained, including its slow observations, rather than filtered or presented as a passing performance run.
+
 ## Reproduce
 
 Use Node 24 and Playwright's supported Chromium build.

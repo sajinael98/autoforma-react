@@ -2,7 +2,8 @@ import {readFile} from "node:fs/promises";
 const report=JSON.parse(await readFile(process.argv[2],"utf8"));
 const fmt=x=>x==null?"—":x.toFixed(1);
 const mb=x=>fmt(x/1024/1024);
-console.log("# AutoForma browser benchmark");
+console.log("# AutoForma browser benchmark"+(report.settings.profile?" — React profiling build":""));
+if(report.settings.profile)console.log("\nDiagnostic profile only: timings and bundles include profiling overhead and must not be compared with ordinary production results.");
 console.log("\nChromium "+report.environment.chromium+"; React "+report.environment.react+"; Node "+report.environment.node+"; "+report.environment.os);
 console.log("\nAll times in milliseconds, post-GC incremental JS heap in MiB. Input delay is input event to a double requestAnimationFrame paint opportunity, not INP. Median / p95, nearest-rank p95.");
 console.log("\n| Engine | Fields | Ready median / p95 | Input median / p95 | Submit median / p95 | Invalid median / p95 | Heap median |");
@@ -12,7 +13,7 @@ for(const c of report.cases){
   const pair=m=>fmt(s[m]?.median)+" / "+fmt(s[m]?.p95);
   console.log("| "+c.engine+" "+report.versions[c.engine]+" | "+c.count+" | "+pair("readyMs")+" | "+pair("inputMs")+" | "+pair("validSubmitMs")+" | "+pair("invalidSubmitMs")+" | "+mb(s.heapDeltaBytes.median)+" |");
 }
-console.log("\n## Production workload bundle including React (Gzip KiB)");
+console.log("\n## "+(report.settings.profile?"Profiling":"Production")+" workload bundle including React (Gzip KiB)");
 console.log("\n| Engine | JS | CSS | Total |\n|---|---:|---:|---:|");
 for(const [engine,s] of Object.entries(report.bundles)) console.log("| "+engine+" | "+fmt(s.jsGzipBytes/1024)+" | "+fmt(s.cssGzipBytes/1024)+" | "+fmt((s.jsGzipBytes+s.cssGzipBytes)/1024)+" |");
 if(report.arrays.length){

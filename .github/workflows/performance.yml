@@ -1,6 +1,7 @@
 name: AutoForma performance
 on:
   push:
+    branches: [master]
     paths:
       - 'src/lib/**'
       - 'benchmarks/**'

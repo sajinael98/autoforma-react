@@ -216,7 +216,16 @@ npm pack
 
 The library uses a portable TypeScript build, emits native ESM and declarations, and keeps React/RHF as peers. The compiler and plugin registry are memoized per immutable configuration, static fields do not watch dependency values, and dirty/submitting subscriptions are isolated from the form rendering root. Dynamic dependency projections use RHF's computed subscription to avoid duplicate requests.
 
-The benchmark measures synthetic engine operations, not browser interaction or render FPS. Verify real forms with the browser suite before releasing to production. See CHANGELOG for exact checks completed.
+The original microbenchmark measures synthetic engine operations, not browser interaction or render FPS. For real browser workloads and a reproducible comparison, see below.
+
+## Performance and quality
+
+- [Benchmark methodology and reproduction commands](benchmarks/README.md)
+- [Measured v2.0.0-rc.2 baseline](benchmarks/results/baseline-2.0.0-rc.2.md) and [raw samples](benchmarks/results/baseline-2.0.0-rc.2.json)
+- [Separate React profiling diagnostic](benchmarks/results/profile-2.0.0-rc.2.md)
+- [Performance documentation](https://sajinael98.github.io/autoforma-react/?path=/docs/performance-benchmarks--docs)
+
+The benchmark measures 10–1,000 rendered inputs across five engines, validates submitted values and required-field rejection, and separately exercises AutoForma's nested arrays and lifecycle stress. The baseline exposes both strengths and slower large-form submission/row removal. It is not evidence of universal superiority. Automated checks exercise React 18/19, Chromium, Firefox and WebKit, and enforce production dependency audit, test coverage and coarse performance guardrails.
 
 ## License
 
