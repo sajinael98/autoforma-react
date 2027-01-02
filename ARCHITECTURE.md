@@ -1,22 +1,49 @@
 # AutoForma 2 architecture
 
-## Boundaries
+## Read the engine in this order
 
-- `src/lib/core/typed.ts`: compile-time model/schema/path contracts.
-- `src/lib/core/AutoForm.tsx`: typed factory, plugin composition and schema compilation.
-- `src/lib/core/schema.ts`: validates schema, produces normalized containers and declarative validators.
-- `src/lib/core/plugins.ts`: per-form extension registry, deterministic UI configuration composition.
-- `src/lib/components/FormGenerator`: one RHF runtime, defaults/reset, typed runtime and submit lifecycle.
-- `src/lib/components/SchemaRenderer` and `FieldRenderer`: recursive rendering, scoped controls and dynamic presentation.
-- `src/lib/utils`: immutable default values, path resolution, field changes, validation, cancellation.
-- `src/stories`: public documentation and independently authored runnable examples; not part of the npm runtime.
-- `tests`: compiler, engine, SSR, RHF lifecycle, public declaration and browser regression coverage.
+Start with one ordinary text input. The same flow supports nested collections and custom renderers.
+
+```tsx
+const schema = [{ type: "text", name: "customer", label: "Customer", required: true }] as const;
+```
+
+1. **AutoForm** (`core/AutoForm.tsx`) composes plugins, compiles the schema, and combines validation rules. The result is handed to the form runtime.
+2. **compileSchema** (`core/schema.ts`) walks the schema only when its configuration changes. It checks field names and types, resolves plugin defaults, and records data paths. `core/fieldRules.ts` owns declarative validation and rule precedence.
+3. **FormGenerator** (`components/FormGenerator/FormGenerator.tsx`) creates a single React Hook Form instance, initializes values, handles reset, and exposes the runtime through a ref and context.
+4. **SchemaRenderer** walks the visible schema. `FieldRenderer.tsx` chooses an ordinary field or a dependent field; only the dependent version watches other values.
+5. **ResolvedField** chooses a custom renderer by exact name, normalized name, or type, then applies the optional field wrapper. If no custom renderer exists, `NativeField.tsx` renders layouts, objects, arrays, or scalar fields. `NativeInput.tsx` maps scalar values to HTML inputs.
+
+A change updates RHF directly. `utils/fieldChanges.ts` observes user changes, avoids duplicate callbacks and guards synchronous circular updates. `DynamicField.tsx` combines the current dependency snapshot with the latest safe presentation patch.
+
+On submit, `utils/submission.ts` runs the RHF submit lifecycle, calls `utils/validation.ts` (which expands normalized array rules into concrete row paths), applies errors and calls the consumer's persistence callback. Concurrent submissions share one promise; reset invalidates an obsolete validation generation.
+
+## Where to make a change
+
+| Responsibility | File under `src/lib/` |
+| --- | --- |
+| Public exports, model and path types | `index.ts`, `types/form.types.ts`, `core/typed.ts` |
+| Plugin registration and renderer priority | `core/plugins.ts`, `components/FieldRenderer/ResolvedField.tsx` |
+| Schema shape and duplicate paths | `core/schema.ts` |
+| Required, number, regex and other rule checks | `core/fieldRules.ts` |
+| Indexed paths and child scopes | `utils/fieldPaths.ts` |
+| Default projection and data preservation | `utils/initialValues.ts` |
+| Cloning and value comparisons | `utils/valueUtils.ts` |
+| Native input behavior and accessibility | `components/FieldRenderer/NativeInput.tsx` |
+| Array rows, append/remove, layouts and object rendering | `components/FieldRenderer/NativeField.tsx` |
+| Dependent field presentation and async cancellation | `components/FieldRenderer/DynamicField.tsx`, `utils/dynamicSchema.ts` |
+| Change events and calculated fields | `utils/fieldChanges.ts` |
+| Submit, reset, error handling | `utils/submission.ts`, `components/FormGenerator/FormGenerator.tsx` |
+
+The helper barrel `formHelpers.ts` preserves existing imports; it contains no engine logic. The source does not require a custom state container, event bus, class hierarchy or design-system dependency.
+
+`src/stories` contains the public documentation and runnable examples. `tests` covers the compiler, engine, SSR, RHF lifecycle, public declarations and browser behavior.
 
 The core never imports a design system or backend framework. Consumer-owned plugins provide design-system bindings, resource selectors, tables, tabs and other domain-specific UI. Runtime rules are not a substitute for server authorization or data validation.
 
 ## Performance design
 
-The schema compiler and plugin registry are memoized by immutable configuration identity. Static fields do not create dependency watchers. Dynamic fields subscribe to computed dependency maps; stale async results are discarded. Container error and dirty/submitting subscriptions are isolated. RHF row IDs provide stable React keys when collections change.
+The schema compiler and plugin registry are memoized by immutable configuration identity. Static fields do not create dependency watchers. Dynamic fields subscribe to computed dependency maps; stale async results are discarded. Container error and dirty/submitting subscriptions are isolated. RHF row IDs provide stable React keys when collections change. Memoized rows avoid extra rendering when unchanged props are reused. Exact path lookups and flat path access skip unnecessary normalization or segment allocation.
 
 Do not recreate large schema/configuration objects or handler maps at every render; keep them immutable. Benchmark real workload, not only synthetic engine operations. Built-in arrays render every row; virtualization is a consumer renderer responsibility.
 

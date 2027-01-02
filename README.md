@@ -193,7 +193,7 @@ Start Storybook locally with `npm run storybook`. The [live documentation](https
 - [Direct AutoForm and form context](https://sajinael98.github.io/autoforma-react/?path=/docs/examples-direct-autoform-and-form-context--docs)
 - [Custom renderers and UI configuration](https://sajinael98.github.io/autoforma-react/?path=/docs/examples-custom-renderers-and-ui-configuration--docs)
 
-- [Architecture](ARCHITECTURE.md)
+- [Architecture and engine walkthrough](ARCHITECTURE.md)
 - [Migration](MIGRATION.md)
 - [Release process and npm trusted publishing](RELEASE.md)
 - [Changelog](CHANGELOG.md)

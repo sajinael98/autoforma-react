@@ -7,6 +7,7 @@ import { gzipSync } from "node:zlib";
 const root = fileURLToPath(new URL(".", import.meta.url));
 const engines = ["autoforma", "rhf", "rjsf", "formily", "survey"];
 const selected = process.env.BENCH_ENGINES?.split(",") || engines;
+const baselineDist = process.env.BENCH_BASELINE_DIST;
 const sizes = {};
 const profile = process.env.BENCH_PROFILE === "1";
 const output = path.join(root, profile ? "dist-profile" : "dist");
@@ -15,15 +16,18 @@ async function walk(directory) {
   return (await Promise.all(files.map(file=>file.isDirectory()?walk(path.join(directory,file.name)):[path.join(directory,file.name)]))).flat();
 }
 for (const engine of selected) {
-  if (!engines.includes(engine)) throw new Error("Unknown engine: "+engine);
+  const isBaseline = engine === "autoforma-before";
+  if (isBaseline && !baselineDist) throw new Error("BENCH_BASELINE_DIST is required for autoforma-before");
+  if (!isBaseline && !engines.includes(engine)) throw new Error("Unknown engine: "+engine);
+  const adapter = isBaseline ? "autoforma" : engine;
   const outDir = path.join(output,engine);
   await build({
     root, configFile:false, base:"./",
     plugins: profile ? [{name:"benchmark-profile-entry",transformIndexHtml:{order:"pre",handler: html=>html.replace('/main.jsx','/profile-main.jsx')}}] : [],
     resolve: {
       alias: {
-        "@benchmark/adapter": path.join(root,"adapters",engine+".jsx"),
-        "autoforma-react": path.resolve(root,"../dist/auto-forma.js"),
+        "@benchmark/adapter": path.join(root,"adapters",adapter+".jsx"),
+        "autoforma-react": isBaseline ? path.resolve(baselineDist,"auto-forma.js") : path.resolve(root,"../dist/auto-forma.js"),
         ...(profile ? {"react-dom/client": path.join(root,"node_modules/react-dom/profiling.js")} : {}),
       },
       dedupe:["react","react-dom","react-hook-form","react-is"],
