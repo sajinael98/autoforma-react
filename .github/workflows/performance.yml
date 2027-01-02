@@ -1,0 +1,88 @@
+name: AutoForma performance
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'src/lib/**'
+      - 'benchmarks/**'
+      - 'scripts/build.mjs'
+      - 'package*.json'
+      - '.github/workflows/performance.yml'
+  pull_request:
+    paths:
+      - 'src/lib/**'
+      - 'benchmarks/**'
+      - 'scripts/build.mjs'
+      - 'package*.json'
+      - '.github/workflows/performance.yml'
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Run the full five-engine comparison instead of AutoForma smoke guardrails
+        type: boolean
+        default: true
+      profile:
+        description: Also run the separate React profiling build (500 fields)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: autoforma-performance-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      FULL: ${{ github.event_name == 'workflow_dispatch' && inputs.full }}
+      PROFILE: ${{ github.event_name == 'workflow_dispatch' && inputs.profile }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            benchmarks/package-lock.json
+      - run: npm ci
+      - run: npm ci --prefix benchmarks
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Build production workloads
+        shell: bash
+        run: |
+          if [[ "$FULL" == "true" ]]; then
+            npm run build --prefix benchmarks
+          else
+            BENCH_ENGINES=autoforma npm run build --prefix benchmarks
+          fi
+      - name: Measure and validate production workloads
+        shell: bash
+        run: |
+          export BENCH_OUT="$PWD/benchmarks/results/ci-report.json"
+          if [[ "$FULL" == "true" ]]; then
+            npm run run --prefix benchmarks
+          else
+            BENCH_ENGINES=autoforma BENCH_REPEAT=3 BENCH_STRESS=25 BENCH_ARRAY_STRESS_PAIRS=50 npm run run --prefix benchmarks
+          fi
+          node benchmarks/verify-budget.mjs "$BENCH_OUT"
+      - name: Optional profiling build (not used for timing guardrails)
+        if: env.PROFILE == 'true'
+        shell: bash
+        run: |
+          BENCH_PROFILE=1 npm run build --prefix benchmarks
+          BENCH_PROFILE=1 BENCH_SIZES=500 BENCH_REPEAT=3 BENCH_ARRAY_ROWS= BENCH_STRESS=0 BENCH_ARRAY_STRESS_PAIRS=0 BENCH_OUT="$PWD/benchmarks/results/ci-profile.json" npm run run --prefix benchmarks
+      - name: Summarize results
+        if: always()
+        shell: bash
+        run: |
+          if [[ -f benchmarks/results/ci-report.json ]]; then node benchmarks/summarize.mjs benchmarks/results/ci-report.json >> "$GITHUB_STEP_SUMMARY"; fi
+          if [[ -f benchmarks/results/ci-profile.json ]]; then node benchmarks/summarize.mjs benchmarks/results/ci-profile.json >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: autoforma-performance-${{ github.sha }}
+          path: benchmarks/results/ci-*.json
+          if-no-files-found: warn

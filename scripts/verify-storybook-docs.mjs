@@ -56,6 +56,7 @@ const index = JSON.parse(await readFile(path.join(root, "index.json"), "utf8"));
 for (const { id } of examples) assert.equal(index.entries[id]?.type, "docs", "Missing example docs: " + id);
 assert.equal(index.entries["examples-overview--docs"]?.type, "docs");
 assert.equal(index.entries["guide-getting-started--docs"]?.type, "docs");
+assert.equal(index.entries["performance-benchmarks--docs"]?.type, "docs");
 assert.ok(!Object.values(index.entries).some(entry => entry.title.startsWith("Legacy")), "Legacy examples leaked into public docs");
 
 const usage = await readFile("docs/USAGE.md", "utf8");
@@ -80,9 +81,16 @@ const server = createServer(async (req, res) => {
 await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
 let browser;
 try {
-  browser = await chromium.launch();
+  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
   const page = await browser.newPage();
   const base = "http://127.0.0.1:" + server.address().port;
+  await page.goto(base + "/iframe.html?id=performance-benchmarks--docs&viewMode=docs");
+  await page.getByRole("heading", { name: "Performance and quality", exact: true }).waitFor({ timeout: 20000 });
+  await page.getByRole("link", { name: "Raw benchmark observations", exact: true }).waitFor({ timeout: 20000 });
+  for (const name of ["Large-form comparison", "Nested array benchmark", "React profiling diagnostic"]) {
+    await page.getByRole("table", { name, exact: true }).waitFor({ state: "visible", timeout: 20000 });
+  }
+  console.log("Verified performance docs and comparison tables");
   for (const { id, title } of examples) {
     await page.goto(base + "/iframe.html?id=" + id + "&viewMode=docs");
     await page.getByRole("heading", { name: title, exact: true }).waitFor({ timeout: 20000 });

@@ -40,3 +40,8 @@ demo/
 vite.demo.config.ts
 
 /release/
+
+# Generated benchmark builds and transient reports
+/benchmarks/dist-profile/
+/benchmarks/results/latest*.json
+/benchmarks/results/ci-*.json

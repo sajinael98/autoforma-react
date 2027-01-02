@@ -1,0 +1,1109 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2027-01-02T02:55:02.841Z",
+  "environment": {
+    "node": "v24.24.0",
+    "chromium": "158.0.8127.0",
+    "react": "19.2.7",
+    "os": "linux 6.18.64",
+    "arch": "x64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "cpuCount": 9,
+    "availableParallelism": 9,
+    "memoryBytes": 10451402752,
+    "ci": null,
+    "commit": "e97005497c82fd854afccf3aaa10d9c5a9c179d6"
+  },
+  "settings": {
+    "engines": [
+      "autoforma",
+      "rhf",
+      "rjsf",
+      "formily",
+      "survey"
+    ],
+    "sizes": [
+      500
+    ],
+    "repeat": 3,
+    "typing": 3,
+    "warmups": 1,
+    "arrayRows": [],
+    "stress": 0,
+    "arrayStressPairs": 0,
+    "profile": true,
+    "viewport": "1280x800",
+    "headless": true
+  },
+  "versions": {
+    "autoforma": "2.0.0-rc.2",
+    "rhf": "7.79.0",
+    "rjsf": "6.11.1",
+    "formily": "2.3.7",
+    "survey": "3.6.0"
+  },
+  "bundles": {
+    "autoforma": {
+      "jsGzipBytes": 83430,
+      "cssGzipBytes": 0,
+      "jsBytes": 265163,
+      "cssBytes": 0
+    },
+    "rhf": {
+      "jsGzipBytes": 74536,
+      "cssGzipBytes": 0,
+      "jsBytes": 236084,
+      "cssBytes": 0
+    },
+    "rjsf": {
+      "jsGzipBytes": 194206,
+      "cssGzipBytes": 0,
+      "jsBytes": 606686,
+      "cssBytes": 0
+    },
+    "formily": {
+      "jsGzipBytes": 102547,
+      "cssGzipBytes": 0,
+      "jsBytes": 368252,
+      "cssBytes": 0
+    },
+    "survey": {
+      "jsGzipBytes": 613958,
+      "cssGzipBytes": 57723,
+      "jsBytes": 2572372,
+      "cssBytes": 590503
+    }
+  },
+  "cases": [
+    {
+      "engine": "autoforma",
+      "count": 500,
+      "samples": [
+        {
+          "readyMs": 377.29999999981374,
+          "paintedMs": 409.1999999997206,
+          "inputMs": [
+            46.60000000009313,
+            23.700000000186265,
+            25.399999999906868
+          ],
+          "validSubmitMs": 155,
+          "invalidSubmitMs": 140.5,
+          "heapDeltaBytes": 5461472,
+          "heapReadyBytes": 6910144,
+          "mountCommits": [
+            {
+              "phase": "mount",
+              "actualDuration": 115.39999999990687,
+              "baseDuration": 83.29999999981374
+            },
+            {
+              "phase": "nested-update",
+              "actualDuration": 1,
+              "baseDuration": 79.09999999916181
+            }
+          ],
+          "inputCommits": [
+            [
+              {
+                "phase": "update",
+                "actualDuration": 0.39999999990686774,
+                "baseDuration": 77.89999999897555
+              }
+            ],
+            [
+              {
+                "phase": "update",
+                "actualDuration": 0.39999999990686774,
+                "baseDuration": 77.79999999934807
+              }
+            ],
+            [
+              {
+                "phase": "update",
+                "actualDuration": 0.6000000000931323,
+                "baseDuration": 77.79999999888241
+              }
+            ]
+          ]
+        },
+        {
+          "readyMs": 108.20000000018626,
+          "paintedMs": 124,
+          "inputMs": [
+            27.799999999813735,
+            24,
+            15.5
+          ],
+          "validSubmitMs": 118.60000000009313,
+          "invalidSubmitMs": 195.5,
+          "heapDeltaBytes": 5460604,
+          "heapReadyBytes": 6909276,
+          "mountCommits": [
+            {
+              "phase": "mount",
+              "actualDuration": 67.00000000046566,
+              "baseDuration": 51.30000000074506
+            },
+            {
+              "phase": "nested-update",
+              "actualDuration": 1.099999999627471,
+              "baseDuration": 48.80000000074506
+            }
+          ],
+          "inputCommits": [
+            [
+              {
+                "phase": "update",
+                "actualDuration": 0.5,
+                "baseDuration": 47.90000000037253
+              }
+            ],
+            [
+              {
+                "phase": "update",
+                "actualDuration": 0.6000000000931323,
+                "baseDuration": 47.90000000083819
+              }
+            ],
+            [
+              {
+                "phase": "update",
+                "actualDuration": 0.3000000002793968,
+                "baseDuration": 47.700000000651926
+              }
+            ]
+          ]
+        },
+        {
+          "readyMs": 290.90000000037253,
+          "paintedMs": 356.10000000009313,
+          "inputMs": [
+            117.10000000009313,
+            27.40000000037253,
+            30.299999999813735
+          ],
+          "validSubmitMs": 269.1999999997206,
+          "invalidSubmitMs": 215.5,
+          "heapDeltaBytes": 5459652,
+          "heapReadyBytes": 6908324,
+          "mountCommits": [
+            {
+              "phase": "mount",
+              "actualDuration": 165.70000000018626,
+              "baseDuration": 112.59999999869615
+            },
+            {
+              "phase": "nested-update",
+              "actualDuration": 1,
+              "baseDuration": 106.69999999832362
+            }
+          ],
+          "inputCommits": [
+            [
+              {
+                "phase": "update",
+                "actualDuration": 1.6000000000931323,
+                "baseDuration": 106.09999999823049
+              }
+            ],
+            [
+              {
+                "phase": "update",
+                "actualDuration": 1.8000000002793968,
+                "baseDuration": 105.39999999850988
+              }
+            ],
+            [
+              {
+                "phase": "update",
+                "actualDuration": 1.2999999998137355,
+                "baseDuration": 105.49999999813735
+              }
+            ]
+          ]
+        }
+      ],
+      "summary": {
+        "readyMs": {
+          "n": 3,
+          "median": 290.90000000037253,
+          "p95": 377.29999999981374,
+          "min": 108.20000000018626,
+          "max": 377.29999999981374
+        },
+        "paintedMs": {
+          "n": 3,
+          "median": 356.10000000009313,
+          "p95": 409.1999999997206,
+          "min": 124,
+          "max": 409.1999999997206
+        },
+        "inputMs": {
+          "n": 9,
+          "median": 27.40000000037253,
+          "p95": 117.10000000009313,
+          "min": 15.5,
+          "max": 117.10000000009313
+        },
+        "validSubmitMs": {
+          "n": 3,
+          "median": 155,
+          "p95": 269.1999999997206,
+          "min": 118.60000000009313,
+          "max": 269.1999999997206
+        },
+        "invalidSubmitMs": {
+          "n": 3,
+          "median": 195.5,
+          "p95": 215.5,
+          "min": 140.5,
+          "max": 215.5
+        },
+        "heapDeltaBytes": {
+          "n": 3,
+          "median": 5460604,
+          "p95": 5461472,
+          "min": 5459652,
+          "max": 5461472
+        },
+        "heapReadyBytes": {
+          "n": 3,
+          "median": 6909276,
+          "p95": 6910144,
+          "min": 6908324,
+          "max": 6910144
+        },
+        "mountCommitCount": {
+          "n": 3,
+          "median": 2,
+          "p95": 2,
+          "min": 2,
+          "max": 2
+        },
+        "inputCommitCount": {
+          "n": 9,
+          "median": 1,
+          "p95": 1,
+          "min": 1,
+          "max": 1
+        },
+        "inputRenderMs": {
+          "n": 9,
+          "median": 0.6000000000931323,
+          "p95": 1.8000000002793968,
+          "min": 0.3000000002793968,
+          "max": 1.8000000002793968
+        }
+      }
+    },
+    {
+      "engine": "rhf",
+      "count": 500,
+      "samples": [
+        {
+          "readyMs": 164.70000000018626,
+          "paintedMs": 194.20000000018626,
+          "inputMs": [
+            17.899999999906868,
+            17.100000000093132,
+            17.700000000186265
+          ],
+          "validSubmitMs": 6.5,
+          "invalidSubmitMs": 4.100000000093132,
+          "heapDeltaBytes": 1969212,
+          "heapReadyBytes": 3401380,
+          "mountCommits": [
+            {
+              "phase": "mount",
+              "actualDuration": 57.39999999944121,
+              "baseDuration": 22.700000000651926
+            },
+            {
+              "phase": "nested-update",
+              "actualDuration": 9.09999999916181,
+              "baseDuration": 7.899999999906868
+            }
+          ],
+          "inputCommits": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "readyMs": 120.1999999997206,
+          "paintedMs": 162.29999999981374,
+          "inputMs": [
+            21.399999999906868,
+            30.09999999962747,
+            19.899999999906868
+          ],
+          "validSubmitMs": 9.699999999720603,
+          "invalidSubmitMs": 6.7999999998137355,
+          "heapDeltaBytes": 1971748,
+          "heapReadyBytes": 3403916,
+          "mountCommits": [
+            {
+              "phase": "mount",
+              "actualDuration": 43.799999999813735,
+              "baseDuration": 24.899999998975545
+            },
+            {
+              "phase": "nested-update",
+              "actualDuration": 7,
+              "baseDuration": 6.100000000093132
+            }
+          ],
+          "inputCommits": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "readyMs": 170.6999999997206,
+          "paintedMs": 226.59999999962747,
+          "inputMs": [
+            43.200000000186265,
+            31.299999999813735,
+            56.90000000037253
+          ],
+          "validSubmitMs": 8.700000000186265,
+          "invalidSubmitMs": 3.7000000001862645,
+          "heapDeltaBytes": 1970072,
+          "heapReadyBytes": 3402240,
+          "mountCommits": [
+            {
+              "phase": "mount",
+              "actualDuration": 44.80000000121072,
+              "baseDuration": 20.200000001117587
+            },
+            {
+              "phase": "nested-update",
+              "actualDuration": 16.40000000037253,
+              "baseDuration": 16.100000000558794
+            }
+          ],
+          "inputCommits": [
+            [],
+            [],
+            []
+          ]
+        }
+      ],
+      "summary": {
+        "readyMs": {
+          "n": 3,
+          "median": 164.70000000018626,
+          "p95": 170.6999999997206,
+          "min": 120.1999999997206,
+          "max": 170.6999999997206
+        },
+        "paintedMs": {
+          "n": 3,
+          "median": 194.20000000018626,
+          "p95": 226.59999999962747,
+          "min": 162.29999999981374,
+          "max": 226.59999999962747
+        },
+        "inputMs": {
+          "n": 9,
+          "median": 21.399999999906868,
+          "p95": 56.90000000037253,
+          "min": 17.100000000093132,
+          "max": 56.90000000037253
+        },
+        "validSubmitMs": {
+          "n": 3,
+          "median": 8.700000000186265,
+          "p95": 9.699999999720603,
+          "min": 6.5,
+          "max": 9.699999999720603
+        },
+        "invalidSubmitMs": {
+          "n": 3,
+          "median": 4.100000000093132,
+          "p95": 6.7999999998137355,
+          "min": 3.7000000001862645,
+          "max": 6.7999999998137355
+        },
+        "heapDeltaBytes": {
+          "n": 3,
+          "median": 1970072,
+          "p95": 1971748,
+          "min": 1969212,
+          "max": 1971748
+        },
+        "heapReadyBytes": {
+          "n": 3,
+          "median": 3402240,
+          "p95": 3403916,
+          "min": 3401380,
+          "max": 3403916
+        },
+        "mountCommitCount": {
+          "n": 3,
+          "median": 2,
+          "p95": 2,
+          "min": 2,
+          "max": 2
+        },
+        "inputCommitCount": {
+          "n": 9,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "inputRenderMs": {
+          "n": 9,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "engine": "rjsf",
+      "count": 500,
+      "samples": [
+        {
+          "readyMs": 130,
+          "paintedMs": 146.5,
+          "inputMs": [
+            56.09999999962747,
+            71.79999999981374,
+            98.70000000018626
+          ],
+          "validSubmitMs": 217.59999999962747,
+          "invalidSubmitMs": 18.199999999720603,
+          "heapDeltaBytes": 4769888,
+          "heapReadyBytes": 6860468,
+          "mountCommits": [
+            {
+              "phase": "mount",
+              "actualDuration": 97.99999999906868,
+              "baseDuration": 74.19999999832362
+            }
+          ],
+          "inputCommits": [
+            [
+              {
+                "phase": "update",
+                "actualDuration": 31.999999999068677,
+                "baseDuration": 61.1999999973923
+              }
+            ],
+            [
+              {
+                "phase": "update",
+                "actualDuration": 45.8000000002794,
+                "baseDuration": 75.99999999860302
+              }
+            ],
+            [
+              {
+                "phase": "update",
+                "actualDuration": 55.79999999888241,
+                "baseDuration": 78.49999999674037
+              }
+            ]
+          ]
+        },
+        {
+          "readyMs": 341.10000000009313,
+          "paintedMs": 663.6000000000931,
+          "inputMs": [
+            62.10000000009313,
+            29,
+            54.700000000186265
+          ],
+          "validSubmitMs": 220.89999999990687,
+          "invalidSubmitMs": 23.899999999906868,
+          "heapDeltaBytes": 4769768,
+          "heapReadyBytes": 6860388,
+          "mountCommits": [
+            {
+              "phase": "mount",
+              "actualDuration": 281.6999999983236,
+              "baseDuration": 211.2999999988824
+            }
+          ],
+          "inputCommits": [
+            [
+              {
+                "phase": "update",
+                "actualDuration": 39.30000000074506,
+                "baseDuration": 146.8999999994412
+              }
+            ],
+            [
+              {
+                "phase": "update",
+                "actualDuration": 10.899999999906868,
+                "baseDuration": 118.3999999994412
+              }
+            ],
+            [
+              {
+                "phase": "update",
+                "actualDuration": 33.20000000111759,
+                "baseDuration": 141.00000000046566
+              }
+            ]
+          ]
+        },
+        {
+          "readyMs": 241.60000000009313,
+          "paintedMs": 298.6999999997206,
+          "inputMs": [
+            68.60000000009313,
+            45.10000000009313,
+            69
+          ],
+          "validSubmitMs": 448.20000000018626,
+          "invalidSubmitMs": 13.5,
+          "heapDeltaBytes": 4771032,
+          "heapReadyBytes": 6861652,
+          "mountCommits": [
+            {
+              "phase": "mount",
+              "actualDuration": 182.00000000186265,
+              "baseDuration": 127.9000000031665
+            }
+          ],
+          "inputCommits": [
+            [
+              {
+                "phase": "update",
+                "actualDuration": 34.09999999962747,
+                "baseDuration": 84.9000000031665
+              }
+            ],
+            [
+              {
+                "phase": "update",
+                "actualDuration": 25.99999999953434,
+                "baseDuration": 76.80000000167638
+              }
+            ],
+            [
+              {
+                "phase": "update",
+                "actualDuration": 45.30000000074506,
+                "baseDuration": 96.4000000031665
+              }
+            ]
+          ]
+        }
+      ],
+      "summary": {
+        "readyMs": {
+          "n": 3,
+          "median": 241.60000000009313,
+          "p95": 341.10000000009313,
+          "min": 130,
+          "max": 341.10000000009313
+        },
+        "paintedMs": {
+          "n": 3,
+          "median": 298.6999999997206,
+          "p95": 663.6000000000931,
+          "min": 146.5,
+          "max": 663.6000000000931
+        },
+        "inputMs": {
+          "n": 9,
+          "median": 62.10000000009313,
+          "p95": 98.70000000018626,
+          "min": 29,
+          "max": 98.70000000018626
+        },
+        "validSubmitMs": {
+          "n": 3,
+          "median": 220.89999999990687,
+          "p95": 448.20000000018626,
+          "min": 217.59999999962747,
+          "max": 448.20000000018626
+        },
+        "invalidSubmitMs": {
+          "n": 3,
+          "median": 18.199999999720603,
+          "p95": 23.899999999906868,
+          "min": 13.5,
+          "max": 23.899999999906868
+        },
+        "heapDeltaBytes": {
+          "n": 3,
+          "median": 4769888,
+          "p95": 4771032,
+          "min": 4769768,
+          "max": 4771032
+        },
+        "heapReadyBytes": {
+          "n": 3,
+          "median": 6860468,
+          "p95": 6861652,
+          "min": 6860388,
+          "max": 6861652
+        },
+        "mountCommitCount": {
+          "n": 3,
+          "median": 1,
+          "p95": 1,
+          "min": 1,
+          "max": 1
+        },
+        "inputCommitCount": {
+          "n": 9,
+          "median": 1,
+          "p95": 1,
+          "min": 1,
+          "max": 1
+        },
+        "inputRenderMs": {
+          "n": 9,
+          "median": 34.09999999962747,
+          "p95": 55.79999999888241,
+          "min": 10.899999999906868,
+          "max": 55.79999999888241
+        }
+      }
+    },
+    {
+      "engine": "formily",
+      "count": 500,
+      "samples": [
+        {
+          "readyMs": 345,
+          "paintedMs": 373.20000000018626,
+          "inputMs": [
+            82.60000000009313,
+            14.600000000093132,
+            20.100000000093132
+          ],
+          "validSubmitMs": 112.70000000018626,
+          "invalidSubmitMs": 85.60000000009313,
+          "heapDeltaBytes": 16281776,
+          "heapReadyBytes": 17968284,
+          "mountCommits": [
+            {
+              "phase": "mount",
+              "actualDuration": 290.2000000006519,
+              "baseDuration": 262.80000000540167
+            }
+          ],
+          "inputCommits": [
+            [
+              {
+                "phase": "update",
+                "actualDuration": 6.3999999994412065,
+                "baseDuration": 265.70000000530854
+              }
+            ],
+            [
+              {
+                "phase": "update",
+                "actualDuration": 0.599999999627471,
+                "baseDuration": 262.20000000530854
+              }
+            ],
+            [
+              {
+                "phase": "update",
+                "actualDuration": 0.39999999990686774,
+                "baseDuration": 262.2000000057742
+              }
+            ]
+          ]
+        },
+        {
+          "readyMs": 481.39999999990687,
+          "paintedMs": 523.1000000000931,
+          "inputMs": [
+            21.200000000186265,
+            18.600000000093132,
+            17.199999999720603
+          ],
+          "validSubmitMs": 105.89999999990687,
+          "invalidSubmitMs": 86.40000000037253,
+          "heapDeltaBytes": 16285436,
+          "heapReadyBytes": 17971944,
+          "mountCommits": [
+            {
+              "phase": "mount",
+              "actualDuration": 424.1999999997206,
+              "baseDuration": 396.29999999841675
+            }
+          ],
+          "inputCommits": [
+            [
+              {
+                "phase": "update",
+                "actualDuration": 1.6000000005587935,
+                "baseDuration": 395.7999999988824
+              }
+            ],
+            [
+              {
+                "phase": "update",
+                "actualDuration": 0.2999999998137355,
+                "baseDuration": 394.6999999983236
+              }
+            ],
+            [
+              {
+                "phase": "update",
+                "actualDuration": 0.20000000018626451,
+                "baseDuration": 394.59999999869615
+              }
+            ]
+          ]
+        },
+        {
+          "readyMs": 784.6999999997206,
+          "paintedMs": 821.1999999997206,
+          "inputMs": [
+            63,
+            18,
+            23.200000000186265
+          ],
+          "validSubmitMs": 172.5,
+          "invalidSubmitMs": 81.89999999990687,
+          "heapDeltaBytes": 16283188,
+          "heapReadyBytes": 17969696,
+          "mountCommits": [
+            {
+              "phase": "mount",
+              "actualDuration": 690.8999999999069,
+              "baseDuration": 629.5000000023283
+            }
+          ],
+          "inputCommits": [
+            [
+              {
+                "phase": "update",
+                "actualDuration": 1.1999999997206032,
+                "baseDuration": 629.0000000023283
+              }
+            ],
+            [
+              {
+                "phase": "update",
+                "actualDuration": 0.6000000005587935,
+                "baseDuration": 628.2000000025146
+              }
+            ],
+            [
+              {
+                "phase": "update",
+                "actualDuration": 0.20000000018626451,
+                "baseDuration": 628.1000000024214
+              }
+            ]
+          ]
+        }
+      ],
+      "summary": {
+        "readyMs": {
+          "n": 3,
+          "median": 481.39999999990687,
+          "p95": 784.6999999997206,
+          "min": 345,
+          "max": 784.6999999997206
+        },
+        "paintedMs": {
+          "n": 3,
+          "median": 523.1000000000931,
+          "p95": 821.1999999997206,
+          "min": 373.20000000018626,
+          "max": 821.1999999997206
+        },
+        "inputMs": {
+          "n": 9,
+          "median": 20.100000000093132,
+          "p95": 82.60000000009313,
+          "min": 14.600000000093132,
+          "max": 82.60000000009313
+        },
+        "validSubmitMs": {
+          "n": 3,
+          "median": 112.70000000018626,
+          "p95": 172.5,
+          "min": 105.89999999990687,
+          "max": 172.5
+        },
+        "invalidSubmitMs": {
+          "n": 3,
+          "median": 85.60000000009313,
+          "p95": 86.40000000037253,
+          "min": 81.89999999990687,
+          "max": 86.40000000037253
+        },
+        "heapDeltaBytes": {
+          "n": 3,
+          "median": 16283188,
+          "p95": 16285436,
+          "min": 16281776,
+          "max": 16285436
+        },
+        "heapReadyBytes": {
+          "n": 3,
+          "median": 17969696,
+          "p95": 17971944,
+          "min": 17968284,
+          "max": 17971944
+        },
+        "mountCommitCount": {
+          "n": 3,
+          "median": 1,
+          "p95": 1,
+          "min": 1,
+          "max": 1
+        },
+        "inputCommitCount": {
+          "n": 9,
+          "median": 1,
+          "p95": 1,
+          "min": 1,
+          "max": 1
+        },
+        "inputRenderMs": {
+          "n": 9,
+          "median": 0.599999999627471,
+          "p95": 6.3999999994412065,
+          "min": 0.20000000018626451,
+          "max": 6.3999999994412065
+        }
+      }
+    },
+    {
+      "engine": "survey",
+      "count": 500,
+      "samples": [
+        {
+          "readyMs": 1826.8999999999069,
+          "paintedMs": 1876.7000000001863,
+          "inputMs": [
+            99.10000000009313,
+            31.799999999813735,
+            77.1999999997206
+          ],
+          "validSubmitMs": 71.60000000009313,
+          "invalidSubmitMs": 24.899999999906868,
+          "heapDeltaBytes": 23805980,
+          "heapReadyBytes": 29245064,
+          "mountCommits": [
+            {
+              "phase": "mount",
+              "actualDuration": 1479.4000000013039,
+              "baseDuration": 1344.500000004191
+            },
+            {
+              "phase": "nested-update",
+              "actualDuration": 2.3999999999068677,
+              "baseDuration": 1328.8000000040047
+            }
+          ],
+          "inputCommits": [
+            [
+              {
+                "phase": "update",
+                "actualDuration": 8.700000000186265,
+                "baseDuration": 1333.3000000040047
+              }
+            ],
+            [
+              {
+                "phase": "update",
+                "actualDuration": 2.3999999999068677,
+                "baseDuration": 1327.4000000036322
+              }
+            ],
+            [
+              {
+                "phase": "update",
+                "actualDuration": 0.5000000004656613,
+                "baseDuration": 1325.500000004191
+              }
+            ]
+          ]
+        },
+        {
+          "readyMs": 1963,
+          "paintedMs": 1998.6000000000931,
+          "inputMs": [
+            69.70000000018626,
+            16.199999999720603,
+            38.60000000009313
+          ],
+          "validSubmitMs": 56.89999999990687,
+          "invalidSubmitMs": 21.09999999962747,
+          "heapDeltaBytes": 23802744,
+          "heapReadyBytes": 29241828,
+          "mountCommits": [
+            {
+              "phase": "mount",
+              "actualDuration": 1797.5000000004657,
+              "baseDuration": 1677.999999998603
+            },
+            {
+              "phase": "nested-update",
+              "actualDuration": 1.099999999627471,
+              "baseDuration": 1672.3999999989755
+            }
+          ],
+          "inputCommits": [
+            [
+              {
+                "phase": "update",
+                "actualDuration": 1.1999999997206032,
+                "baseDuration": 1670.2999999988824
+              }
+            ],
+            [
+              {
+                "phase": "update",
+                "actualDuration": 0.6000000000931323,
+                "baseDuration": 1669.699999999255
+              }
+            ],
+            [
+              {
+                "phase": "update",
+                "actualDuration": 1.5,
+                "baseDuration": 1670.5999999991618
+              }
+            ]
+          ]
+        },
+        {
+          "readyMs": 2441.7999999998137,
+          "paintedMs": 2563.2000000001863,
+          "inputMs": [
+            59.10000000009313,
+            34.60000000009313,
+            42.60000000009313
+          ],
+          "validSubmitMs": 140.5,
+          "invalidSubmitMs": 21.40000000037253,
+          "heapDeltaBytes": 23799300,
+          "heapReadyBytes": 29238384,
+          "mountCommits": [
+            {
+              "phase": "mount",
+              "actualDuration": 1987.7999999988824,
+              "baseDuration": 1774.600000002887
+            },
+            {
+              "phase": "nested-update",
+              "actualDuration": 4.899999999906868,
+              "baseDuration": 1752.6000000024214
+            }
+          ],
+          "inputCommits": [
+            [
+              {
+                "phase": "update",
+                "actualDuration": 8.799999999348074,
+                "baseDuration": 1753.6000000019558
+              }
+            ],
+            [
+              {
+                "phase": "update",
+                "actualDuration": 1.6000000005587935,
+                "baseDuration": 1746.1000000024214
+              }
+            ],
+            [
+              {
+                "phase": "update",
+                "actualDuration": 0.7000000001862645,
+                "baseDuration": 1745.300000002142
+              }
+            ]
+          ]
+        }
+      ],
+      "summary": {
+        "readyMs": {
+          "n": 3,
+          "median": 1963,
+          "p95": 2441.7999999998137,
+          "min": 1826.8999999999069,
+          "max": 2441.7999999998137
+        },
+        "paintedMs": {
+          "n": 3,
+          "median": 1998.6000000000931,
+          "p95": 2563.2000000001863,
+          "min": 1876.7000000001863,
+          "max": 2563.2000000001863
+        },
+        "inputMs": {
+          "n": 9,
+          "median": 42.60000000009313,
+          "p95": 99.10000000009313,
+          "min": 16.199999999720603,
+          "max": 99.10000000009313
+        },
+        "validSubmitMs": {
+          "n": 3,
+          "median": 71.60000000009313,
+          "p95": 140.5,
+          "min": 56.89999999990687,
+          "max": 140.5
+        },
+        "invalidSubmitMs": {
+          "n": 3,
+          "median": 21.40000000037253,
+          "p95": 24.899999999906868,
+          "min": 21.09999999962747,
+          "max": 24.899999999906868
+        },
+        "heapDeltaBytes": {
+          "n": 3,
+          "median": 23802744,
+          "p95": 23805980,
+          "min": 23799300,
+          "max": 23805980
+        },
+        "heapReadyBytes": {
+          "n": 3,
+          "median": 29241828,
+          "p95": 29245064,
+          "min": 29238384,
+          "max": 29245064
+        },
+        "mountCommitCount": {
+          "n": 3,
+          "median": 2,
+          "p95": 2,
+          "min": 2,
+          "max": 2
+        },
+        "inputCommitCount": {
+          "n": 9,
+          "median": 1,
+          "p95": 1,
+          "min": 1,
+          "max": 1
+        },
+        "inputRenderMs": {
+          "n": 9,
+          "median": 1.5,
+          "p95": 8.799999999348074,
+          "min": 0.5000000004656613,
+          "max": 8.799999999348074
+        }
+      }
+    }
+  ],
+  "arrays": [],
+  "stress": null,
+  "arrayStress": null,
+  "failures": []
+}
