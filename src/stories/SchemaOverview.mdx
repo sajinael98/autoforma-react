@@ -1,273 +1,36 @@
-# Schema Overview
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Forms from './V2/Forms.stories';
 
-A schema defines the structure and behavior of a form.
+<Meta title="Guide/Schema and values" />
 
-Every form in AutoForma React is built from a collection of field schemas.
+# Schema and values
 
-```tsx
-<FormGenerator
-  schema={[
-    {
-      type: "text",
-      name: "firstName",
-      label: "First Name",
-    },
-  ]}
-  onSubmit={console.log}
-/>
-```
+| Schema type | Form value |
+| --- | --- |
+| text, textarea, email, password, url, tel | String |
+| date, datetime, time | Native input string |
+| select | String option value |
+| number | Number or null when cleared in AutoForm |
+| checkbox | Boolean |
+| object | Nested object |
+| array | Array of object rows |
+| group | No own value; children share parent scope |
 
----
+The low-level FormGenerator defaults to native string output for number inputs unless valueAsNumber is enabled. Use nullable numeric model properties where users can clear input.
 
-## What Is a Field Schema?
+## Relative names
 
-A field schema describes a single field inside the form.
+Each data field's schema name is a simple segment, not a full dotted path. Create nested objects with object fields and collections with array fields. An example: a quantity inside an array named lines has runtime path `lines.0.quantity` and normalized path `lines.quantity`.
 
-Example:
+Layout groups and custom layouts are transparent to values. The compiler checks names, duplicate paths, field kinds, child structures, rules, options and cycles. Flat scalar arrays are not provided by the native array renderer.
 
-```ts
-{
-  type: "text",
-  name: "firstName",
-  label: "First Name",
-}
-```
+## Initial values, editing and readonly
 
----
+- initialValue supplies a field default; values supplies external record values.
+- valuesMode defaults to initial. Select reset mode to replace drafts when incoming effective defaults change. Equal newly allocated records do not replace drafts.
+- valuesPolicy defaults to schema; preserve keeps extra properties. Existing row metadata is retained under the default policy.
+- readonly is inherited from the form and ancestors. Built-in inputs preserve readonly values; custom controls must implement readonly.
+- visible: false hides a field without deleting its value. Hidden fields can still validate.
 
-## Common Properties
-
-All field types share a common set of properties.
-
-### type
-
-Defines the field type.
-
-```ts
-type: "text"
-```
-
-### name
-
-Unique identifier used to store and retrieve values.
-
-```ts
-name: "firstName"
-```
-
-### label
-
-Text displayed to the user.
-
-```ts
-label: "First Name"
-```
-
-### initialValue
-
-Provides the initial value of the field.
-
-```ts
-initialValue: "John"
-```
-
-### visible
-
-Controls whether the field is displayed.
-
-```ts
-visible: true
-```
-
-### dependsOn
-
-Defines field dependencies.
-
-```ts
-dependsOn: ["country"]
-```
-
-### meta
-
-Stores custom field metadata.
-
-```ts
-meta: {
-  placeholder: "Enter your first name"
-}
-```
-
----
-
-## BaseFieldSchema
-
-All field types inherit from `BaseFieldSchema`.
-
-```ts
-interface BaseFieldSchema {
-  type: BuiltInFieldType;
-  name: string;
-  label: string;
-  initialValue?: any;
-  visible?: boolean;
-  dependsOn?: string[];
-  meta?: Record<string, any>;
-}
-```
-
----
-
-## SelectFieldSchema
-
-Used to display a dropdown list.
-
-```ts
-{
-  type: "select",
-  name: "status",
-  label: "Status",
-  options: [
-    {
-      label: "Active",
-      value: "ACTIVE",
-    },
-    {
-      label: "Inactive",
-      value: "INACTIVE",
-    },
-  ],
-}
-```
-
-### Additional Properties
-
-| Property | Description              |
-| -------- | ------------------------ |
-| options  | Available select options |
-
----
-
-## ObjectFieldSchema
-
-Used to group related fields together.
-
-```ts
-{
-  type: "object",
-  name: "address",
-  label: "Address",
-  fields: [
-    {
-      type: "text",
-      name: "city",
-      label: "City",
-    },
-    {
-      type: "text",
-      name: "country",
-      label: "Country",
-    },
-  ],
-}
-```
-
-### Additional Properties
-
-| Property | Description             |
-| -------- | ----------------------- |
-| fields   | Child field definitions |
-
----
-
-## ArrayFieldSchema
-
-Used for repeatable groups of fields.
-
-```ts
-{
-  type: "array",
-  name: "contacts",
-  label: "Contacts",
-  fields: [
-    {
-      type: "text",
-      name: "name",
-      label: "Name",
-    },
-    {
-      type: "text",
-      name: "phone",
-      label: "Phone",
-    },
-  ],
-}
-```
-
-### Additional Properties
-
-| Property | Description                       |
-| -------- | --------------------------------- |
-| fields   | Template used for each array item |
-
----
-
-## Schema Types
-
-AutoForma React currently supports four schema types:
-
-| Type              | Description            |
-| ----------------- | ---------------------- |
-| BaseFieldSchema   | Standard fields        |
-| SelectFieldSchema | Dropdown fields        |
-| ObjectFieldSchema | Nested objects         |
-| ArrayFieldSchema  | Repeatable collections |
-
----
-
-## TypeScript Types
-
-The main schema type used by AutoForma React is:
-
-```ts
-type FormFieldSchema =
-  | BaseFieldSchema
-  | SelectFieldSchema
-  | ObjectFieldSchema
-  | ArrayFieldSchema;
-```
-
-This allows a single schema array to contain different field types.
-
----
-
-## Example Form
-
-```tsx
-<FormGenerator
-  schema={[
-    {
-      type: "text",
-      name: "firstName",
-      label: "First Name",
-    },
-    {
-      type: "select",
-      name: "status",
-      label: "Status",
-      options: [
-        {
-          label: "Active",
-          value: "ACTIVE",
-        },
-      ],
-    },
-  ]}
-  onSubmit={console.log}
-/>
-```
-
----
-
-## What's Next?
-
-Continue to the **Field Types** section to learn about each field type in detail and see live examples.
+<Canvas of={Forms.NestedCollections} />
+<Canvas of={Forms.ExternalActionsAndReadonly} />

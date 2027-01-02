@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { FormGenerator } from "../../lib";
 
 const meta: Meta<typeof FormGenerator> = {
-  title: "Advanced/Dynamic Schema Updates",
+  title: "Legacy (FormGenerator)/Advanced/Dynamic Schema Updates",
   component: FormGenerator,
 };
 

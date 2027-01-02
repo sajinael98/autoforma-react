@@ -1,202 +1,121 @@
-import { useEffect, forwardRef, useImperativeHandle } from "react";
-import type { ReactElement, RefAttributes } from "react";
-import { FormProvider, useForm } from "react-hook-form";
+import { useCallback, useEffect, forwardRef, useImperativeHandle, useMemo, useRef } from "react";
+import type { ReactElement, RefAttributes, BaseSyntheticEvent } from "react";
+import { FormProvider, useForm, useFormState, type Control } from "react-hook-form";
 import type {
-  AnyFieldSchema,
-  FormFieldSchema,
-  FormGeneratorProps,
-  FormGeneratorRef,
-  FormValues,
-} from "../../types/form.types";
+  AnyFieldSchema, FormFieldSchema, FormGeneratorProps, FormGeneratorRef, FormValues,
+} from "../../types/form.types.js";
+import { cloneValue, equalValues, generateInitialValues } from "../../utils/formHelpers.js";
+import { submitForm, subscribeFieldChanges, type SubmitState } from "../../utils/formLifecycle.js";
+import SchemaRenderer from "../SchemaRenderer/SchemaRenderer.js";
 import {
-  generateInitialValues,
-  normalizeFieldPath,
-} from "../../utils/formHelpers";
-import SchemaRenderer from "../SchemaRenderer";
-import { FormConfigProvider } from "./FormConfigContext";
+  FormConfigProvider, ReadonlyContext, RuntimeContext, type FormConfigContextType,
+} from "./FormConfigContext.js";
 
-function getValue(path: string, data: FormValues) {
-  const isNumberString = (str: string) => /^\d+$/.test(str);
-  const parts = path.split(".");
+export { runCustomValidation } from "../../utils/validation.js";
 
-  let current = data;
-
-  for (const part of parts) {
-    if (current == null) return undefined;
-
-    const key = isNumberString(part) ? Number(part) : part;
-    current = current[key];
-  }
-
-  return current;
+// Keep dirty-state subscriptions outside the rendering root.
+function DirtyObserver({ control, onDirty }: {
+  control: Control<FormValues>; onDirty: (dirty: boolean) => void;
+}) {
+  const { isDirty } = useFormState({ control });
+  useEffect(() => { onDirty(isDirty); }, [isDirty, onDirty]);
+  return null;
 }
 
-export function runCustomValidation(
-  values: any,
-  validateSchema: Record<string, any>,
-  currentPath = "",
-  errors: Record<string, string> = {},
-  rootValues?: any,
-): Record<string, string> {
-  const mainValues = rootValues ?? values;
-
-  if (Array.isArray(values)) {
-    values.forEach((item, index) => {
-      runCustomValidation(
-        item,
-        validateSchema,
-        `${currentPath}.${index}`,
-        errors,
-        mainValues,
-      );
-    });
-  } else if (values && typeof values === "object") {
-    Object.keys(values).forEach((key) => {
-      const nextPath = currentPath ? `${currentPath}.${key}` : key;
-
-      runCustomValidation(
-        values[key],
-        validateSchema,
-        nextPath,
-        errors,
-        mainValues,
-      );
-    });
-  } else {
-    const normalizedPath = normalizeFieldPath(currentPath);
-    const validator = validateSchema[normalizedPath];
-
-    if (validator) {
-      const errorMessage = validator({
-        value: values,
-        values: mainValues,
-      });
-
-      if (errorMessage) {
-        errors[currentPath] = errorMessage;
-      }
-    }
-  }
-
-  return errors;
+function SubmitButton({ control, asForm, label, submit }: {
+  control: Control<FormValues>; asForm: boolean; label: string;
+  submit: (event: BaseSyntheticEvent) => void;
+}) {
+  const { isSubmitting } = useFormState({ control });
+  return <button type={asForm ? "submit" : "button"} disabled={isSubmitting}
+    onClick={asForm ? undefined : submit}>{label}</button>;
 }
 
-const FormGeneratorBase = forwardRef<
-  FormGeneratorRef,
-  FormGeneratorProps
->((props, ref) => {
-  const {
-    schema,
-    onSubmit,
-    values,
-    submitButton = true,
-    onFieldChange,
-    uiConfig,
-    updateFieldSchema,
-    validate,
-    onError,
-    onDirty,
-  } = props;
+const FormGeneratorBase = forwardRef<FormGeneratorRef, FormGeneratorProps<AnyFieldSchema>>(
+  function FormGeneratorBase(props, ref) {
+    const {
+      schema, onSubmit, values, valuesMode = "initial", valuesPolicy = "schema", submitButton = true,
+      asForm = false, readonly = false, children,
+      onFieldChange, onFieldChangeError, uiConfig, updateFieldSchema,
+      onSchemaError, validate, validationContainers, onError, onDirty, onSubmitError,
+    } = props;
 
-  const form = useForm({
-    defaultValues: generateInitialValues(schema, values),
-  });
+    const defaults = useMemo(() => generateInitialValues(schema, values, { preserveUnknownValues: valuesPolicy === "preserve" }), [schema, values, valuesPolicy]);
+    const form = useForm<FormValues>({ defaultValues: defaults });
+    const { reset, getFieldState, clearErrors, setError, handleSubmit, getValues, setValue, watch, control } = form;
+    const previousDefaults = useRef(defaults);
+    const syncing = useRef(false);
+    const submitState = useRef<SubmitState>({ validationPaths: [], pending: null, generation: 0 });
 
-  const submit = form.handleSubmit((formValues: FormValues) => {
-    if (validate) {
-      const validationErrors = runCustomValidation(
-        formValues,
-        validate,
-        "",
-        {},
-      );
+    const resetForm = useCallback<FormGeneratorRef["reset"]>((next, options) => {
+      submitState.current.generation = (submitState.current.generation ?? 0) + 1;
+      submitState.current.validationPaths = [];
+      syncing.current = true;
+      try { reset(next, options); }
+      finally { syncing.current = false; }
+    }, [reset]);
 
-      const errorPaths = Object.keys(validationErrors);
+    useEffect(() => {
+      if (valuesMode !== "reset" || values === undefined || equalValues(previousDefaults.current, defaults)) return;
+      previousDefaults.current = cloneValue(defaults);
+      resetForm(defaults);
+    }, [defaults, resetForm, values, valuesMode]);
 
-      if (errorPaths.length > 0) {
-        errorPaths.forEach((path) => {
-          form.setError(path as any, {
-            type: "custom",
-            message: validationErrors[path],
-          });
-        });
+    const submit = useCallback((event?: BaseSyntheticEvent) =>
+      submitForm({ clearErrors, getFieldState, handleSubmit, setError },
+        { onError, onSubmit, onSubmitError, validate, validationContainers }, submitState.current, event),
+      [clearErrors, getFieldState, handleSubmit, onError, onSubmit, onSubmitError, setError, validate, validationContainers]);
 
-        onError?.(validationErrors);
-        return;
-      }
-    }
+    const runtime = useMemo<FormGeneratorRef>(
+      () => ({ ...form, reset: resetForm, get formState() { return form.formState; }, submit }),
+      [form, resetForm, submit],
+    );
+    useImperativeHandle(ref, () => runtime, [runtime]);
 
-    onSubmit(formValues);
-  });
+    useEffect(() => {
+      if (!onFieldChange) return;
+      const subscription = subscribeFieldChanges({ getValues, setError, setValue, watch },
+        { onFieldChange, onFieldChangeError }, () => syncing.current);
+      return () => subscription.unsubscribe();
+    }, [getValues, onFieldChange, onFieldChangeError, setError, setValue, watch]);
 
-  useImperativeHandle(
-    ref,
-    () => ({
-      ...form,
-      submit,
-    }),
-    [form, submit],
-  );
-
-  useEffect(() => {
-    if (!onFieldChange) return;
-
-    const subscription = form.watch((formValues, meta) => {
-      const path = meta.name as string;
-      if (!path) return;
-
-      const value = getValue(path, formValues);
-      const normalizedPath = normalizeFieldPath(path);
-      const handler = onFieldChange[normalizedPath];
-
-      if (!handler) return;
-
-      handler({
-        path,
-        value,
-        setValue: (key, value) => {
-          if (Object.is(form.getValues(key), value)) return;
-
-          form.setValue(key, value, {
-            shouldDirty: true,
-            shouldValidate: true,
-          });
-        },
-        getValues: form.getValues,
-        setError: form.setError,
+    const config = useMemo<FormConfigContextType>(
+      () => ({ uiConfig, updateFieldSchema, onSchemaError, control, getFieldState }),
+      [uiConfig, updateFieldSchema, onSchemaError, control, getFieldState],
+    );
+    const submitFromUI = useCallback((event: BaseSyntheticEvent) => {
+      void submit(event).catch(error => {
+        if (!onSubmitError) console.error("[AutoForma] Submit failed:", error);
       });
-    });
+    }, [submit, onSubmitError]);
 
-    return () => subscription.unsubscribe();
-  }, [onFieldChange, form]);
-
-  useEffect(() => {
-    if (!onDirty) return;
-
-    onDirty(form.formState.isDirty);
-  }, [form.formState.isDirty, onDirty]);
-
-  return (
-    <FormProvider {...form}>
-      <FormConfigProvider value={{ uiConfig, updateFieldSchema }}>
+    const content = (
+      <>
+        {onDirty && <DirtyObserver control={control} onDirty={onDirty} />}
         <SchemaRenderer schema={schema} />
+        {children}
+        {submitButton === true
+          ? <SubmitButton control={control} asForm={asForm}
+              label={uiConfig?.labels?.submit ?? "Submit"} submit={submitFromUI} />
+          : submitButton}
+      </>
+    );
+    return (
+      <FormProvider {...form}>
+        <RuntimeContext.Provider value={runtime}>
+          <FormConfigProvider value={config}>
+            <ReadonlyContext.Provider value={readonly}>
+              {asForm ? <form noValidate onSubmit={submitFromUI}>{content}</form> : content}
+            </ReadonlyContext.Provider>
+          </FormConfigProvider>
+        </RuntimeContext.Provider>
+      </FormProvider>
+    );
+  },
+);
 
-        {typeof submitButton === "boolean" && submitButton && (
-          <button onClick={submit}>Submit</button>
-        )}
-      </FormConfigProvider>
-    </FormProvider>
-  );
-});
-
-type GenericFormGenerator = <
-  TFieldSchema extends AnyFieldSchema = FormFieldSchema,
->(
-  props: FormGeneratorProps<TFieldSchema> &
-    RefAttributes<FormGeneratorRef>
+type GenericFormGenerator = <TFieldSchema extends AnyFieldSchema = FormFieldSchema>(
+  props: FormGeneratorProps<TFieldSchema> & RefAttributes<FormGeneratorRef>,
 ) => ReactElement | null;
 
-const FormGenerator =
-  FormGeneratorBase as unknown as GenericFormGenerator;
-
-export default FormGenerator;
+export default FormGeneratorBase as unknown as GenericFormGenerator;

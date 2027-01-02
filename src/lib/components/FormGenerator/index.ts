@@ -1,1 +1,1 @@
-export { default } from "./FormGenerator";
+export { default } from "./FormGenerator.js";

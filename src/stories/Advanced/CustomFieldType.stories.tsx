@@ -56,7 +56,7 @@ const CustomFormGenerator = (props: CustomFormGeneratorProps) => {
 };
 
 const meta: Meta<typeof CustomFormGenerator> = {
-  title: "Advanced/Custom Field Type",
+  title: "Legacy (FormGenerator)/Advanced/Custom Field Type",
   component: CustomFormGenerator,
 };
 

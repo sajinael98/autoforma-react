@@ -1,5 +1,5 @@
-import type { FormFieldSchema } from "../../types/form.types";
+import type { AnyFieldSchema } from "../../types/form.types.js";
 
-export interface SchemaRendererProps {
-  schema: FormFieldSchema[];
+export interface SchemaRendererProps<TFieldSchema extends AnyFieldSchema = AnyFieldSchema> {
+  schema: readonly TFieldSchema[];
 }

@@ -1,140 +1,47 @@
-# Getting Started
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Forms from './V2/Forms.stories';
 
-This guide will help you install AutoForma React and create your first form in just a few minutes.
+<Meta title="Guide/Getting started" />
 
----
+# Getting started
 
-## Installation
-
-Install AutoForma React together with its required dependencies.
+Install the release candidate locally until it is published.
 
 ```bash
-npm install autoforma-react react-hook-form
+npm install ./autoforma-react-2.0.0-rc.2.tgz
+# After the prerelease is published:
+npm install autoforma-react@next
 ```
 
-### Peer Dependencies
-
-AutoForma React requires:
-
-```txt
-react >= 18
-react-dom >= 18
-react-hook-form >= 7
-```
-
----
-
-## Your First Form
-
-Create a simple form using a schema definition.
+React and React DOM 18–19 and React Hook Form 7.79+ (7.x) are required peer dependencies. The library exports ESM and TypeScript declarations.
 
 ```tsx
-import { FormGenerator } from "autoforma-react";
+import { createAutoForma } from "autoforma-react";
 
-export default function App() {
+interface Customer {
+  name: string;
+  active: boolean;
+}
+
+const CustomerForm = createAutoForma<Customer>();
+const schema = CustomerForm.defineSchema([
+  { type: "text", name: "name", label: "Name", required: true },
+  { type: "checkbox", name: "active", label: "Active", initialValue: true },
+]);
+
+export function CustomerEditor() {
   return (
-    <FormGenerator
-      schema={[
-        {
-          type: "text",
-          name: "firstName",
-          label: "First Name",
-        },
-        {
-          type: "text",
-          name: "lastName",
-          label: "Last Name",
-        },
-      ]}
-      onSubmit={(values) => {
-        console.log(values);
+    <CustomerForm.Form
+      schema={schema}
+      onSubmit={async customer => {
+        console.log(customer.name, customer.active);
+        // Call your own persistence service here.
       }}
     />
   );
 }
 ```
 
----
+Define immutable schemas, factory instances and shared plugin configuration outside rendering whenever possible. The factory checks names and compatible field types; the model does not generate the runtime schema automatically.
 
-## Understanding the Basics
-
-Every form in AutoForma React is built using a schema.
-
-Each field is represented by a JavaScript object.
-
-```tsx
-{
-  type: "text",
-  name: "firstName",
-  label: "First Name",
-}
-```
-
-### Required Properties
-
-| Property | Description                       |
-| -------- | --------------------------------- |
-| `type`   | The field type                    |
-| `name`   | Unique field identifier           |
-| `label`  | Field label displayed to the user |
-
----
-
-## Handling Form Submission
-
-When the form is submitted successfully, AutoForma React passes all form values to the `onSubmit` callback.
-
-```tsx
-<FormGenerator
-  schema={schema}
-  onSubmit={(values) => {
-    console.log(values);
-  }}
-/>
-```
-
-Example result:
-
-```json
-{
-  "firstName": "John",
-  "lastName": "Doe"
-}
-```
-
----
-
-## Setting Initial Values
-
-You can provide initial values directly in your schema.
-
-```tsx
-{
-  type: "text",
-  name: "firstName",
-  label: "First Name",
-  initialValue: "John",
-}
-```
-
----
-
-## Built-in Field Types
-
-AutoForma React currently supports the following field types:
-
-* text
-* number
-* checkbox
-* date
-* datetime
-* time
-* select
-* object
-* array
-
----
-
-## What's Next?
-
-Now that you've created your first form, continue to **Schema Overview** to learn how schemas are structured and how AutoForma React handles complex form scenarios.
+<Canvas of={Forms.BuiltInFields} />

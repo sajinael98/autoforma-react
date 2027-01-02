@@ -1,195 +1,20 @@
-# UiConfig
+import { Meta } from '@storybook/addon-docs/blocks';
 
-`UiConfig` allows you to customize how fields are rendered.
+<Meta title="API/UI configuration and plugins" />
 
-It provides hooks for replacing the built-in field components with your own React components.
+# UI configuration and plugins
 
----
+| Option | Purpose |
+| --- | --- |
+| renderersByName | Override at exact or normalized field path |
+| renderersByType | Override every field of a given type |
+| fieldWrapper | Wrap rendered fields while preserving children |
+| labels | Override submit, add, remove and selectPlaceholder |
 
-## Type Definition
+Renderer priority is exact indexed name, normalized name, then field type. Later plugins override earlier registrations; local uiConfig wins. A duplicate plugin name is rejected.
 
-```ts
-type UiConfig = {
-  renderersByName?: CustomRender;
-  renderersByType?: CustomRender;
-};
-```
+`definePlugin` accepts a unique name, uiConfig, layoutTypes and fieldTypes. A field type definition may provide kind (data or layout), renderer, defaultValue, validateSchema and validateValue.
 
----
+Custom renderers receive fieldSchema and control; the name is the full resolved runtime path. Use Controller or useController with its control, attach accessible labels and show field errors. Keep readonly behavior consistent; do not drop readonly values from RHF by disabling the Controller itself.
 
-# renderersByName
-
-Registers custom renderers for specific field names.
-
-### Type
-
-```ts
-Record<string, React.ComponentType<CustomFieldRendererProps>>;
-```
-
-### Example
-
-```tsx
-uiConfig={{
-  renderersByName: {
-    description: DescriptionRenderer,
-  },
-}}
-```
-
-Only the field named `description` will use the custom renderer.
-
----
-
-## Example
-
-```tsx
-function DescriptionRenderer({ fieldSchema }: CustomFieldRendererProps) {
-  return <textarea placeholder={fieldSchema.label} />;
-}
-```
-
-```tsx
-<FormGenerator
-  schema={[
-    {
-      type: "text",
-      name: "description",
-      label: "Description",
-    },
-  ]}
-  uiConfig={{
-    renderersByName: {
-      description: DescriptionRenderer,
-    },
-  }}
-/>
-```
-
----
-
-# renderersByType
-
-Registers custom renderers for an entire field type.
-
-### Type
-
-```ts
-Record<string, React.ComponentType<CustomFieldRendererProps>>;
-```
-
-### Example
-
-```tsx
-uiConfig={{
-  renderersByType: {
-    text: TextRenderer,
-  },
-}}
-```
-
-All text fields will use the custom renderer.
-
----
-
-## Example
-
-```tsx
-function TextRenderer({ fieldSchema }: CustomFieldRendererProps) {
-  return <input placeholder={fieldSchema.label} />;
-}
-```
-
-```tsx
-<FormGenerator
-  schema={[
-    {
-      type: "text",
-      name: "firstName",
-      label: "First Name",
-    },
-    {
-      type: "text",
-      name: "lastName",
-      label: "Last Name",
-    },
-  ]}
-  uiConfig={{
-    renderersByType: {
-      text: TextRenderer,
-    },
-  }}
-/>
-```
-
----
-
-# CustomFieldRendererProps
-
-Custom renderers receive the following props.
-
-```ts
-type CustomFieldRendererProps = {
-  fieldSchema: FormFieldSchema;
-  control: Control<FormValues>;
-};
-```
-
----
-
-## fieldSchema
-
-Provides access to the current field configuration.
-
-### Example
-
-```tsx
-fieldSchema.name;
-fieldSchema.label;
-fieldSchema.meta;
-```
-
----
-
-## control
-
-Provides access to React Hook Form's control object.
-
-### Example
-
-```tsx
-<Controller
-  control={control}
-  name={fieldSchema.name}
-  render={({ field }) => <input {...field} />}
-/>
-```
-
----
-
-# Renderer Resolution Order
-
-When rendering a field, AutoForma React resolves renderers in the following order:
-
-1. renderersByName
-2. renderersByType
-3. Built-in renderer
-
-This means field-specific renderers always take precedence over type renderers.
-
----
-
-# Best Practices
-
-- Use `renderersByName` for individual field customization.
-- Use `renderersByType` for application-wide UI consistency.
-- Always connect custom inputs to React Hook Form using `control`.
-- Prefer reusable renderer components when possible.
-
----
-
-# Related Documentation
-
-- FormGeneratorProps
-- FormFieldSchema
-- Custom Renderers
+Use getChildSchema(fieldSchema) for custom object and layout renderers, and getChildSchema(fieldSchema, rowIndex) for an array row. Use getContainerErrorPath to subscribe to container-level errors without overwriting the child error tree.

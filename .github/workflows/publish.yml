@@ -1,0 +1,71 @@
+name: Publish AutoForma prerelease
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: 'Type publish-next to publish the checked release candidate'
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: autoforma-npm-release
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: inputs.confirmation == 'publish-next'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Require a versioned release candidate
+        run: node -e 'if (!/^2\.\d+\.\d+-rc\.\d+$/.test(require("./package.json").version)) process.exit(1)'
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run test:stories
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - run: npm run build-storybook
+      - run: npm run test:storybook
+      - run: mkdir -p release && npm pack --pack-destination release
+      - run: node scripts/verify-package.mjs release/*.tgz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm-package
+          path: release/*.tgz
+          if-no-files-found: error
+  react18:
+    if: inputs.confirmation == 'publish-next'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm install --no-save --package-lock=false react@18 react-dom@18
+      - run: npm test
+  publish:
+    needs: [verify, react18]
+    runs-on: ubuntu-latest
+    environment: npm-release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm install --global npm@11.21.3
+      - uses: actions/download-artifact@v4
+        with:
+          name: npm-package
+          path: release
+      - name: Publish exactly the tested tarball as next
+        run: npm publish release/*.tgz --tag next --ignore-scripts
