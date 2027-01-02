@@ -77,3 +77,29 @@ The main CI covers React 18 and 19 on Chromium, Playwright Firefox and WebKit (W
 ## Interpretation
 
 All engines serve different use cases. React Hook Form is a lower-level state-management baseline; RJSF uses JSON Schema/AJV; Formily uses its reactive schema renderer; SurveyJS includes survey presentation and behavior. Results only establish measured behavior of these adapters, exact versions, browser and environment. No single score establishes overall quality, accessibility, feature parity, stability or suitability for every project. Results can change with different forms, renderers, hardware and versions. Prefer a second independent same-hardware run when making performance claims.
+
+## Compare two AutoForma revisions
+
+Use the same machine and browser, with no unrelated builds running. Build the baseline in a separate worktree (or copy its existing `dist` folder), then build the revision being evaluated. The built distributions must target the same React/RHF peer versions for a fair comparison.
+
+```bash
+git worktree add --detach ../autoforma-before <baseline-commit>
+(cd ../autoforma-before && npm ci && npm run build)
+npm run build
+npm ci --prefix benchmarks
+
+# Engine-only comparison: 25 alternating samples of five operations each.
+node scripts/compare-engine.mjs ../autoforma-before/dist dist
+
+# Browser comparison: both bundles use the same benchmark page and adapter.
+BENCH_BASELINE_DIST="$(realpath ../autoforma-before/dist)" \
+BENCH_ENGINES=autoforma-before,autoforma npm run build --prefix benchmarks
+
+BENCH_ENGINES=autoforma-before,autoforma BENCH_BASELINE_SHA=<baseline-commit> \
+BENCH_REPEAT=5 BENCH_STRESS=0 BENCH_ARRAY_STRESS_PAIRS=0 \
+BENCH_OUT=benchmarks/results/latest-paired.json npm run run --prefix benchmarks
+```
+
+Set `CHROMIUM_PATH` if a custom Chromium executable is needed. Replace the baseline commit placeholder before running. In PowerShell, set each environment variable using `$env:NAME = "value"` before invoking the command.
+
+Flat workloads alternate the two builds within each measurement round. Collection samples are measured for both builds; single collection observations are not a statistically robust latency estimate. Run the standard stress and CI budget checks separately on the candidate. Neither isolated engine timings nor a single browser run prove superiority across all real applications.

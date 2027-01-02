@@ -12,6 +12,9 @@ type Target = { path: string; value: unknown };
 /** Expand an implicit array path into every existing row; validate missing scalar paths too. */
 export function resolveValidationTargets(values: FormValues, rulePath: string): Target[] {
   assertSafePath(rulePath);
+  if (!rulePath.includes(".") && !/^\d+$/.test(rulePath) && !Array.isArray(values)) {
+    return [{ path: rulePath, value: values != null && Object.hasOwn(values, rulePath) ? values[rulePath] : undefined }];
+  }
   const parts = pathParts(rulePath);
   const result: Target[] = [];
   function visit(value: unknown, index: number, path: string[]): void {

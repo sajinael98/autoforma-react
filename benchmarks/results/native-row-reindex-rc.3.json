@@ -1,0 +1,427 @@
+[
+  {
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T07:29:36.939Z",
+    "environment": {
+      "node": "v24.24.0",
+      "chromium": "158.0.8127.0",
+      "react": "19.2.7",
+      "os": "linux 6.18.64",
+      "arch": "x64",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "cpuCount": 9,
+      "availableParallelism": 9,
+      "memoryBytes": 10451402752,
+      "ci": null,
+      "commit": null
+    },
+    "settings": {
+      "engines": [
+        "autoforma-before",
+        "autoforma"
+      ],
+      "sizes": [],
+      "repeat": 3,
+      "typing": 3,
+      "warmups": 1,
+      "arrayRows": [
+        500
+      ],
+      "stress": 0,
+      "arrayStressPairs": 0,
+      "profile": false,
+      "viewport": "1280x800",
+      "headless": true
+    },
+    "versions": {
+      "autoforma-before": "fd3ad1d32359b0f19297f0033e8d649d62e8129f",
+      "autoforma": "2.0.0-rc.2",
+      "rhf": "7.79.0",
+      "rjsf": "6.11.1",
+      "formily": "2.3.7",
+      "survey": "3.6.0"
+    },
+    "bundles": {
+      "autoforma-before": {
+        "jsGzipBytes": 78386,
+        "cssGzipBytes": 0,
+        "jsBytes": 248327,
+        "cssBytes": 0
+      },
+      "autoforma": {
+        "jsGzipBytes": 78478,
+        "cssGzipBytes": 0,
+        "jsBytes": 248550,
+        "cssBytes": 0
+      }
+    },
+    "cases": [],
+    "arrays": [
+      {
+        "engine": "autoforma-before",
+        "rows": 500,
+        "inputCount": 2000,
+        "readyMs": 614.5,
+        "paintedMs": 701.2999999998137,
+        "addMs": 550,
+        "removeMs": 2257.4000000001397,
+        "submitMs": 280.79999999981374,
+        "heapDeltaBytes": 17858708
+      },
+      {
+        "engine": "autoforma",
+        "rows": 500,
+        "inputCount": 2000,
+        "readyMs": 636.3000000000466,
+        "paintedMs": 690.0999999998603,
+        "addMs": 354.80000000004657,
+        "removeMs": 1230.5,
+        "submitMs": 223.89999999990687,
+        "heapDeltaBytes": 17955004
+      }
+    ],
+    "stress": null,
+    "arrayStress": null,
+    "failures": []
+  },
+  {
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T07:29:46.001Z",
+    "environment": {
+      "node": "v24.24.0",
+      "chromium": "158.0.8127.0",
+      "react": "19.2.7",
+      "os": "linux 6.18.64",
+      "arch": "x64",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "cpuCount": 9,
+      "availableParallelism": 9,
+      "memoryBytes": 10451402752,
+      "ci": null,
+      "commit": null
+    },
+    "settings": {
+      "engines": [
+        "autoforma",
+        "autoforma-before"
+      ],
+      "sizes": [],
+      "repeat": 3,
+      "typing": 3,
+      "warmups": 1,
+      "arrayRows": [
+        500
+      ],
+      "stress": 0,
+      "arrayStressPairs": 0,
+      "profile": false,
+      "viewport": "1280x800",
+      "headless": true
+    },
+    "versions": {
+      "autoforma-before": "fd3ad1d32359b0f19297f0033e8d649d62e8129f",
+      "autoforma": "2.0.0-rc.2",
+      "rhf": "7.79.0",
+      "rjsf": "6.11.1",
+      "formily": "2.3.7",
+      "survey": "3.6.0"
+    },
+    "bundles": {
+      "autoforma-before": {
+        "jsGzipBytes": 78386,
+        "cssGzipBytes": 0,
+        "jsBytes": 248327,
+        "cssBytes": 0
+      },
+      "autoforma": {
+        "jsGzipBytes": 78478,
+        "cssGzipBytes": 0,
+        "jsBytes": 248550,
+        "cssBytes": 0
+      }
+    },
+    "cases": [],
+    "arrays": [
+      {
+        "engine": "autoforma",
+        "rows": 500,
+        "inputCount": 2000,
+        "readyMs": 520.8000000000466,
+        "paintedMs": 655.3000000000466,
+        "addMs": 702.7000000001863,
+        "removeMs": 1145.6000000000931,
+        "submitMs": 264.5,
+        "heapDeltaBytes": 17970620
+      },
+      {
+        "engine": "autoforma-before",
+        "rows": 500,
+        "inputCount": 2000,
+        "readyMs": 467.4000000001397,
+        "paintedMs": 556.1000000000931,
+        "addMs": 383.69999999995343,
+        "removeMs": 1563.8000000000466,
+        "submitMs": 157.69999999995343,
+        "heapDeltaBytes": 17867708
+      }
+    ],
+    "stress": null,
+    "arrayStress": null,
+    "failures": []
+  },
+  {
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T07:29:56.172Z",
+    "environment": {
+      "node": "v24.24.0",
+      "chromium": "158.0.8127.0",
+      "react": "19.2.7",
+      "os": "linux 6.18.64",
+      "arch": "x64",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "cpuCount": 9,
+      "availableParallelism": 9,
+      "memoryBytes": 10451402752,
+      "ci": null,
+      "commit": null
+    },
+    "settings": {
+      "engines": [
+        "autoforma-before",
+        "autoforma"
+      ],
+      "sizes": [],
+      "repeat": 3,
+      "typing": 3,
+      "warmups": 1,
+      "arrayRows": [
+        500
+      ],
+      "stress": 0,
+      "arrayStressPairs": 0,
+      "profile": false,
+      "viewport": "1280x800",
+      "headless": true
+    },
+    "versions": {
+      "autoforma-before": "fd3ad1d32359b0f19297f0033e8d649d62e8129f",
+      "autoforma": "2.0.0-rc.2",
+      "rhf": "7.79.0",
+      "rjsf": "6.11.1",
+      "formily": "2.3.7",
+      "survey": "3.6.0"
+    },
+    "bundles": {
+      "autoforma-before": {
+        "jsGzipBytes": 78386,
+        "cssGzipBytes": 0,
+        "jsBytes": 248327,
+        "cssBytes": 0
+      },
+      "autoforma": {
+        "jsGzipBytes": 78478,
+        "cssGzipBytes": 0,
+        "jsBytes": 248550,
+        "cssBytes": 0
+      }
+    },
+    "cases": [],
+    "arrays": [
+      {
+        "engine": "autoforma-before",
+        "rows": 500,
+        "inputCount": 2000,
+        "readyMs": 569.9000000001397,
+        "paintedMs": 633.3000000000466,
+        "addMs": 592.1999999999534,
+        "removeMs": 2026,
+        "submitMs": 233.0999999998603,
+        "heapDeltaBytes": 17862024
+      },
+      {
+        "engine": "autoforma",
+        "rows": 500,
+        "inputCount": 2000,
+        "readyMs": 737.8999999999069,
+        "paintedMs": 823.0999999998603,
+        "addMs": 452.19999999995343,
+        "removeMs": 1298.5999999998603,
+        "submitMs": 222.80000000004657,
+        "heapDeltaBytes": 17963636
+      }
+    ],
+    "stress": null,
+    "arrayStress": null,
+    "failures": []
+  },
+  {
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T07:30:06.558Z",
+    "environment": {
+      "node": "v24.24.0",
+      "chromium": "158.0.8127.0",
+      "react": "19.2.7",
+      "os": "linux 6.18.64",
+      "arch": "x64",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "cpuCount": 9,
+      "availableParallelism": 9,
+      "memoryBytes": 10451402752,
+      "ci": null,
+      "commit": null
+    },
+    "settings": {
+      "engines": [
+        "autoforma",
+        "autoforma-before"
+      ],
+      "sizes": [],
+      "repeat": 3,
+      "typing": 3,
+      "warmups": 1,
+      "arrayRows": [
+        500
+      ],
+      "stress": 0,
+      "arrayStressPairs": 0,
+      "profile": false,
+      "viewport": "1280x800",
+      "headless": true
+    },
+    "versions": {
+      "autoforma-before": "fd3ad1d32359b0f19297f0033e8d649d62e8129f",
+      "autoforma": "2.0.0-rc.2",
+      "rhf": "7.79.0",
+      "rjsf": "6.11.1",
+      "formily": "2.3.7",
+      "survey": "3.6.0"
+    },
+    "bundles": {
+      "autoforma-before": {
+        "jsGzipBytes": 78386,
+        "cssGzipBytes": 0,
+        "jsBytes": 248327,
+        "cssBytes": 0
+      },
+      "autoforma": {
+        "jsGzipBytes": 78478,
+        "cssGzipBytes": 0,
+        "jsBytes": 248550,
+        "cssBytes": 0
+      }
+    },
+    "cases": [],
+    "arrays": [
+      {
+        "engine": "autoforma",
+        "rows": 500,
+        "inputCount": 2000,
+        "readyMs": 499.30000000004657,
+        "paintedMs": 559.1000000000931,
+        "addMs": 487.30000000004657,
+        "removeMs": 956.6999999999534,
+        "submitMs": 258.19999999995343,
+        "heapDeltaBytes": 17965236
+      },
+      {
+        "engine": "autoforma-before",
+        "rows": 500,
+        "inputCount": 2000,
+        "readyMs": 680.3999999999069,
+        "paintedMs": 817.6999999999534,
+        "addMs": 782,
+        "removeMs": 1980,
+        "submitMs": 352.60000000009313,
+        "heapDeltaBytes": 17862432
+      }
+    ],
+    "stress": null,
+    "arrayStress": null,
+    "failures": []
+  },
+  {
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T07:30:18.919Z",
+    "environment": {
+      "node": "v24.24.0",
+      "chromium": "158.0.8127.0",
+      "react": "19.2.7",
+      "os": "linux 6.18.64",
+      "arch": "x64",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "cpuCount": 9,
+      "availableParallelism": 9,
+      "memoryBytes": 10451402752,
+      "ci": null,
+      "commit": null
+    },
+    "settings": {
+      "engines": [
+        "autoforma-before",
+        "autoforma"
+      ],
+      "sizes": [],
+      "repeat": 3,
+      "typing": 3,
+      "warmups": 1,
+      "arrayRows": [
+        500
+      ],
+      "stress": 0,
+      "arrayStressPairs": 0,
+      "profile": false,
+      "viewport": "1280x800",
+      "headless": true
+    },
+    "versions": {
+      "autoforma-before": "fd3ad1d32359b0f19297f0033e8d649d62e8129f",
+      "autoforma": "2.0.0-rc.2",
+      "rhf": "7.79.0",
+      "rjsf": "6.11.1",
+      "formily": "2.3.7",
+      "survey": "3.6.0"
+    },
+    "bundles": {
+      "autoforma-before": {
+        "jsGzipBytes": 78386,
+        "cssGzipBytes": 0,
+        "jsBytes": 248327,
+        "cssBytes": 0
+      },
+      "autoforma": {
+        "jsGzipBytes": 78478,
+        "cssGzipBytes": 0,
+        "jsBytes": 248550,
+        "cssBytes": 0
+      }
+    },
+    "cases": [],
+    "arrays": [
+      {
+        "engine": "autoforma-before",
+        "rows": 500,
+        "inputCount": 2000,
+        "readyMs": 556.1000000000931,
+        "paintedMs": 625.1999999999534,
+        "addMs": 460.60000000009313,
+        "removeMs": 2044.3000000000466,
+        "submitMs": 491,
+        "heapDeltaBytes": 17858500
+      },
+      {
+        "engine": "autoforma",
+        "rows": 500,
+        "inputCount": 2000,
+        "readyMs": 901.6000000000931,
+        "paintedMs": 1001.6000000000931,
+        "addMs": 1200.1999999999534,
+        "removeMs": 1178.8000000000466,
+        "submitMs": 375,
+        "heapDeltaBytes": 17967588
+      }
+    ],
+    "stress": null,
+    "arrayStress": null,
+    "failures": []
+  }
+]

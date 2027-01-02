@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.0-rc.3 — release candidate
+
+- Separated schema structure, declarative rules, native rendering, dynamic presentation, defaults, paths, change events and submission into focused readable modules without changing the public API.
+- Skipped unnecessary normalization and segment allocation for exact or flat paths. Added paired engine and browser comparison tools and regression tests.
+- Preserved native scalar field identity when a surviving array row is reindexed. Custom renderers, wrappers, dynamic fields and nested containers retain their path-bound lifecycle. Added browser assertions for DOM identity, shifted values/errors and change callbacks.
+- In five alternating native 500-row × 4-input comparisons, median first-row removal fell from 2,026 ms to 1,179 ms (42% lower). Other browser measurements vary; this is not a universal performance claim. See the [raw results and methodology](benchmarks/results/native-row-reindex-rc.3.md).
+- Updated the architecture walkthrough, version-matched usage documentation and Storybook performance guidance. No private demo is included in the package or repository.
+
 ## 2.0.0-rc.2 — release candidate
 
 - Fixed a TypeScript contract that previously narrowed custom field types inside custom layouts; added a declaration regression fixture.

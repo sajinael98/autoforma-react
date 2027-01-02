@@ -5,7 +5,8 @@ import type {
   AnyFieldSchema, FormFieldSchema, FormGeneratorProps, FormGeneratorRef, FormValues,
 } from "../../types/form.types.js";
 import { cloneValue, equalValues, generateInitialValues } from "../../utils/formHelpers.js";
-import { submitForm, subscribeFieldChanges, type SubmitState } from "../../utils/formLifecycle.js";
+import { submitForm, type SubmitState } from "../../utils/submission.js";
+import { subscribeFieldChanges } from "../../utils/fieldChanges.js";
 import SchemaRenderer from "../SchemaRenderer/SchemaRenderer.js";
 import {
   FormConfigProvider, ReadonlyContext, RuntimeContext, type FormConfigContextType,

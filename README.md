@@ -2,7 +2,7 @@
 
 A model-driven, UI-framework-independent React form engine built on React Hook Form. Designed and maintained for use as a standalone library, including large enterprise forms.
 
-**Release candidate:** 2.0.0-rc.2. See [MIGRATION.md](MIGRATION.md) and [CHANGELOG.md](CHANGELOG.md) for decisions and verification limits.
+**Release candidate:** 2.0.0-rc.3. See [MIGRATION.md](MIGRATION.md) and [CHANGELOG.md](CHANGELOG.md) for decisions and verification limits.
 
 ## Installation
 
@@ -193,7 +193,7 @@ Start Storybook locally with `npm run storybook`. The [live documentation](https
 - [Direct AutoForm and form context](https://sajinael98.github.io/autoforma-react/?path=/docs/examples-direct-autoform-and-form-context--docs)
 - [Custom renderers and UI configuration](https://sajinael98.github.io/autoforma-react/?path=/docs/examples-custom-renderers-and-ui-configuration--docs)
 
-- [Architecture](ARCHITECTURE.md)
+- [Architecture and engine walkthrough](ARCHITECTURE.md)
 - [Migration](MIGRATION.md)
 - [Release process and npm trusted publishing](RELEASE.md)
 - [Changelog](CHANGELOG.md)
@@ -222,6 +222,8 @@ The original microbenchmark measures synthetic engine operations, not browser in
 
 - [Benchmark methodology and reproduction commands](benchmarks/README.md)
 - [Measured v2.0.0-rc.2 baseline](benchmarks/results/baseline-2.0.0-rc.2.md) and [raw samples](benchmarks/results/baseline-2.0.0-rc.2.json)
+- [Readable engine refactor measurements](benchmarks/results/readable-engine-review.md)
+- [Repeated native row removal comparison](benchmarks/results/native-row-reindex-rc.3.md)
 - [Separate React profiling diagnostic](benchmarks/results/profile-2.0.0-rc.2.md)
 - [Performance documentation](https://sajinael98.github.io/autoforma-react/?path=/docs/performance-benchmarks--docs)
 

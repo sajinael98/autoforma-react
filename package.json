@@ -1,6 +1,6 @@
 {
   "name": "autoforma-react",
-  "version": "2.0.0-rc.2",
+  "version": "2.0.0-rc.3",
   "description": "Typed, extensible schema-driven React form engine with React Hook Form, plugin composition, layout groups, validation, dynamic schemas and nested collections.",
   "author": "Saji Nael",
   "license": "SEE LICENSE IN LICENSE",

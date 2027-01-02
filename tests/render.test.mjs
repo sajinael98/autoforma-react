@@ -78,3 +78,26 @@ test("v2 typed AutoForm renders transparent layout, configurable wrapper, textar
   assert.match(html,/Save record/);
   assert.doesNotMatch(html,/name="identity.message"/);
 });
+
+test("server rendering: native rows support nested containers, layouts, dynamic fields and wrappers", () => {
+  const schema = [{ type: "array", name: "rows", label: "Rows", initialValue: [{}], fields: [
+    { type: "object", name: "detail", label: "Detail", fields: [
+      { type: "text", name: "name", label: "Name", initialValue: "Nested" },
+    ] },
+    { type: "array", name: "lines", label: "Lines", initialValue: [{}], fields: [
+      { type: "number", name: "quantity", label: "Quantity", initialValue: 2 },
+    ] },
+    { type: "group", name: "group", label: "Group", fields: [
+      { type: "text", name: "code", label: "Code", initialValue: "Code" },
+    ] },
+    { type: "text", name: "dynamic", label: "Dynamic", dependsOn: ["rows.code"] },
+  ] }];
+  const html = render({ schema, updateFieldSchema: { "rows.dynamic": () => ({ label: "Updated" }) } });
+  for (const path of ["rows.0.detail.name", "rows.0.lines.0.quantity", "rows.0.code", "rows.0.dynamic"]) {
+    assert.ok(html.includes(`name="${path}"`), path);
+  }
+  const wrapped = render({ schema, uiConfig: {
+    fieldWrapper: ({ fieldSchema, children }) => h("section", { "data-path": fieldSchema.name }, children),
+  } });
+  assert.match(wrapped, /data-path="rows\.0\.detail"/);
+});

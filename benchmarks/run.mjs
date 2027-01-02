@@ -37,6 +37,7 @@ await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
 const url="http://127.0.0.1:"+server.address().port;
 let browser; const cases=[]; const arrays=[]; const failures=[]; let stressResult=null; let arrayStressResult=null;
 const engineVersions={
+  ...(engines.includes("autoforma-before") ? {"autoforma-before":process.env.BENCH_BASELINE_SHA || "baseline-build"} : {}),
   autoforma:(JSON.parse(await readFile(path.join(root,"../package.json"),"utf8"))).version,
   rhf:(JSON.parse(await readFile(path.join(root,"node_modules/react-hook-form/package.json"),"utf8"))).version,
   rjsf:(JSON.parse(await readFile(path.join(root,"node_modules/@rjsf/core/package.json"),"utf8"))).version,
@@ -106,8 +107,8 @@ async function flat(engine,count){
     return {readyMs:mount.readyMs,paintedMs:mount.paintedMs,inputMs:keys,validSubmitMs:valid.ms,invalidSubmitMs:invalid.ms,heapDeltaBytes:after-before,heapReadyBytes:after,...(profile?{mountCommits,inputCommits}:{})};
   } finally {await context.close();}
 }
-async function arrayCase(rows){
-  const {context,page,cdp,errors}=await open("autoforma");
+async function arrayCase(rows, engine = "autoforma"){
+  const {context,page,cdp,errors}=await open(engine);
   try{
     const before=await heap(cdp);
     const m=await page.evaluate(n=>benchmark.mount(n,"array"),rows);
@@ -201,9 +202,15 @@ try{
     }
   }
   if(engines.includes("autoforma")){
-    for(const rows of arrayRows)try{
-      const result=await arrayCase(rows);arrays.push(result);console.log("ARRAY",JSON.stringify(result));
-    }catch(error){failures.push({scenario:"array",rows,message:error.stack||String(error)});console.error("FAIL array",rows,error.message);}
+    const arrayEngines=engines.filter(engine=>engine==="autoforma"||engine==="autoforma-before");
+    for(const [index,rows] of arrayRows.entries()){
+      const order=index%2===0?arrayEngines:[...arrayEngines].reverse();
+      for(const engine of order)try{
+        const sample=await arrayCase(rows,engine);
+        const result=arrayEngines.length>1?{engine,...sample}:sample;
+        arrays.push(result);console.log("ARRAY",JSON.stringify(result));
+      }catch(error){failures.push({scenario:"array",engine,rows,message:error.stack||String(error)});console.error("FAIL array",rows,error.message);}
+    }
     if(stress>0)try{stressResult=await stressCase(stress);console.log("STRESS",JSON.stringify(stressResult));}
     catch(error){failures.push({scenario:"stress",message:error.stack||String(error)});console.error("FAIL stress",error.message);}
     if(arrayStressPairs>0)try{arrayStressResult=await arrayStressCase(arrayStressPairs);console.log("ARRAY STRESS",JSON.stringify(arrayStressResult));}

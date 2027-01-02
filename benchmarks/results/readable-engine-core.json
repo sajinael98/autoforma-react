@@ -1,0 +1,30 @@
+{
+  "node": "v24.24.0",
+  "results": {
+    "compile 1000": {
+      "baselineMs": 0.8638807999999927,
+      "candidateMs": 0.6559619999999995,
+      "deltaPercent": -24.067996418023753
+    },
+    "initialize 1000 flat": {
+      "baselineMs": 1.3999500000000125,
+      "candidateMs": 1.0469516000000112,
+      "deltaPercent": -25.215071966855827
+    },
+    "validate 1000 flat": {
+      "baselineMs": 2.6058508000000074,
+      "candidateMs": 1.1192026000000168,
+      "deltaPercent": -57.05039597815755
+    },
+    "initialize 1000x8": {
+      "baselineMs": 5.6734989999999925,
+      "candidateMs": 2.3994542000000365,
+      "deltaPercent": -57.70768268400084
+    },
+    "validate 1000x8": {
+      "baselineMs": 16.37827959999995,
+      "candidateMs": 15.082781200000136,
+      "deltaPercent": -7.909856417396954
+    }
+  }
+}

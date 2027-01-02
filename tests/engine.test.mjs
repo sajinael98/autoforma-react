@@ -102,3 +102,22 @@ test("value comparison supports deeply equal records, arrays and dates", () => {
   assert.equal(equalValues({ a: [1, new Date(0)] }, { a: [1, new Date(0)] }), true);
   assert.equal(equalValues({ a: [1] }, { a: [2] }), false);
 });
+
+test("flat path shortcuts preserve missing, inherited, indexed and unsafe path behavior", async () => {
+  assert.equal(getValueAtPath(Object.create({ inherited: 1 }), "inherited"), undefined);
+  assert.equal(getValueAtPath({ present: 0 }, "present"), 0);
+  assert.equal(getValueAtPath(null, "missing"), undefined);
+  assert.throws(() => getValueAtPath({}, "__proto__"), /Invalid field path/);
+  assert.throws(() => getValueAtPath({}, ""), /Invalid field path/);
+  assert.equal(normalizeFieldPath("field"), "field");
+  assert.equal(normalizeFieldPath("10"), "");
+  assert.equal(lookupPath({ "": "normalized index" }, "10"), "normalized index");
+  assert.deepEqual(await runCustomValidation(Object.create({ inherited: 1 }), {
+    inherited: ({ value }) => value === undefined ? "Missing" : undefined,
+    "10": () => "No synthetic array row",
+  }), { inherited: "Missing" });
+  assert.deepEqual(await runCustomValidation([{ code: "A" }, { code: "B" }], {
+    code: ({ value }) => value === "B" ? "Invalid" : undefined,
+    "1": ({ value }) => value.code === "B" ? "Invalid row" : undefined,
+  }), { "1": "Invalid row", "1.code": "Invalid" });
+});

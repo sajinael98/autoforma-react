@@ -1,6 +1,6 @@
 # Release and documentation publishing
 
-Current candidate: **2.0.0-rc.2**. No registry publication is implied by the existence of this file.
+Current candidate: **2.0.0-rc.3**. No registry publication is implied by the existence of this file.
 
 ## Owner setup (once)
 
@@ -27,7 +27,7 @@ After publication verify:
 
 ```bash
 npm view autoforma-react dist-tags
-npm view autoforma-react@2.0.0-rc.2 version
+npm view autoforma-react@2.0.0-rc.3 version
 npm install autoforma-react@next
 ```
 
