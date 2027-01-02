@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { resolve } from "node:path";
-import { chromium } from "playwright";
+import { chromium, firefox, webkit } from "playwright";
 import { createServer } from "vite";
 
 const server = await createServer({
@@ -10,13 +10,17 @@ const server = await createServer({
   server: { host: "127.0.0.1", port: 0 },
 });
 await server.listen();
-const executablePath = process.env.CHROMIUM_PATH || undefined;
+const browserName = process.env.BROWSER || "chromium";
+const browserType = { chromium, firefox, webkit }[browserName];
+if (!browserType) throw new Error("Unknown BROWSER: " + browserName);
+const executablePath = browserName === "chromium" ? process.env.CHROMIUM_PATH || undefined : undefined;
 let browser;
 const results = [];
 const pageErrors = [];
 
 try {
-  browser = await chromium.launch({ executablePath, headless: true, args: ["--no-sandbox"] });
+  browser = await browserType.launch({ executablePath, headless: true, ...(browserName === "chromium" ? {args: ["--no-sandbox"]} : {}) });
+  console.log("Testing", browserName, browser.version());
   const page = await browser.newPage();
   page.on("pageerror", error => pageErrors.push(error.message));
   await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/tests/browser-fixture.html`);

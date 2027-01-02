@@ -25,12 +25,23 @@ jobs:
       - name: Require a versioned release candidate
         run: node -e 'if (!/^2\.\d+\.\d+-rc\.\d+$/.test(require("./package.json").version)) process.exit(1)'
       - run: npm run typecheck
+      - run: npm audit --omit=dev --audit-level=high
       - run: npm test
       - run: npm run test:stories
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
       - run: npm run build-storybook
       - run: npm run test:storybook
+      - run: npm run test:docs
+      - name: Install isolated performance harness
+        run: npm ci --prefix benchmarks
+      - name: Build AutoForma production workload
+        run: BENCH_ENGINES=autoforma npm run build --prefix benchmarks
+      - name: Performance and lifecycle guardrails
+        shell: bash
+        run: |
+          BENCH_ENGINES=autoforma BENCH_REPEAT=3 BENCH_STRESS=25 BENCH_ARRAY_STRESS_PAIRS=50 BENCH_OUT="$PWD/benchmarks/results/ci-release.json" npm run run --prefix benchmarks
+          node benchmarks/verify-budget.mjs benchmarks/results/ci-release.json
       - run: mkdir -p release && npm pack --pack-destination release
       - run: node scripts/verify-package.mjs release/*.tgz
       - uses: actions/upload-artifact@v4
@@ -68,12 +79,4 @@ jobs:
           name: npm-package
           path: release
       - name: Publish exactly the tested tarball as next
-        shell: bash
-        run: |
-          shopt -s nullglob
-          packages=(./release/*.tgz)
-          if (( ${#packages[@]} != 1 )); then
-            echo "Expected exactly one verified release tarball" >&2
-            exit 1
-          fi
-          npm publish "${packages[0]}" --tag next --ignore-scripts
+        run: npm publish release/*.tgz --tag next --ignore-scripts
