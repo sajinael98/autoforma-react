@@ -1,1 +1,1 @@
-export { default } from "./FieldRenderer";
+export { default } from "./FieldRenderer.js";

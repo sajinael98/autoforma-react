@@ -1,1 +1,1 @@
-export { default } from "./SchemaRenderer";
+export { default } from "./SchemaRenderer.js";

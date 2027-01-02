@@ -1,5 +1,6 @@
-import type { FormFieldSchema } from "../../types/form.types";
+import type { AnyFieldSchema } from "../../types/form.types.js";
 
 export interface FieldRendererProps {
-  fieldSchema: FormFieldSchema;
+  fieldSchema: AnyFieldSchema;
+  inheritedReadonly?: boolean;
 }

@@ -1,0 +1,11 @@
+/* Documentation-only styles. The library remains UI-framework-independent. */
+.sb-show-main { font-family: system-ui, sans-serif; }
+.autoforma-example { max-width: 720px; margin: 0 auto; color: inherit; }
+.autoforma-example fieldset { border: 1px solid #a0a0a0; border-radius: 8px; margin: 12px 0; padding: 16px; }
+.autoforma-example .field-container { display: grid; gap: 6px; margin: 12px 0; }
+.autoforma-example input:not([type="checkbox"]), .autoforma-example select, .autoforma-example textarea { box-sizing: border-box; width: 100%; }
+.autoforma-example input, .autoforma-example select, .autoforma-example textarea, .autoforma-example button { font: inherit; padding: 7px; }
+.autoforma-example button { margin: 6px 8px 6px 0; }
+.autoforma-example .autoforma-array-row { border-bottom: 1px solid #bbb; padding-bottom: 12px; margin-bottom: 12px; }
+.autoforma-example .error { color: #b42318; }
+.autoforma-example pre { overflow: auto; background: #eef2f6; color: #223; padding: 12px; border-radius: 6px; }

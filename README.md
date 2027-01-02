@@ -1,58 +1,52 @@
-# AutoForma React
+# AutoForma React 2
 
-AutoForma React is a schema-driven form generator built on top of React Hook Form.
+A model-driven, UI-framework-independent React form engine built on React Hook Form. Designed and maintained for use as a standalone library, including large enterprise forms.
 
-It helps developers build dynamic, reusable, and maintainable React forms using TypeScript schemas instead of manually creating every field, validation rule, and form interaction.
-
-## Documentation
-
-Interactive Storybook documentation:
-
-https://sajinael98.github.io/autoforma-react
-
----
+**Release candidate:** 2.0.0-rc.2. See [MIGRATION.md](MIGRATION.md) and [CHANGELOG.md](CHANGELOG.md) for decisions and verification limits.
 
 ## Installation
 
 ```bash
-npm install autoforma-react react-hook-form
+npm install ./autoforma-react-2.0.0-rc.2.tgz
+# After publication:
+# npm install autoforma-react@next
 ```
 
-### Peer Dependencies
+Peer requirements: React and React DOM 18–19, React Hook Form 7.79+ (7.x). Node 24 for development. No Mantine, Corevia, Refine or other design system is required.
 
-```txt
-react >= 18
-react-dom >= 18
-react-hook-form >= 7
-```
-
----
-
-## Quick Example
+## Model-driven API
 
 ```tsx
-import { FormGenerator } from "autoforma-react";
+import { createAutoForma, type TypedFormRef } from "autoforma-react";
+import { useRef } from "react";
 
-export default function App() {
+interface Order {
+  supplier: string;
+  lines: { sku: string; quantity: number | null }[];
+}
+
+const OrderForm = createAutoForma<Order>();
+
+const schema = OrderForm.defineSchema([
+  { type: "group", name: "header", label: "Order header", fields: [
+    { type: "text", name: "supplier", label: "Supplier", required: true },
+  ] },
+  { type: "array", name: "lines", label: "Lines", rules: { minLength: 1 }, fields: [
+    { type: "text", name: "sku", label: "SKU", required: true },
+    { type: "number", name: "quantity", label: "Quantity", initialValue: 1,
+      required: true, rules: { min: 1, integer: true } },
+  ] },
+]);
+
+export function PurchaseOrder() {
+  const ref = useRef<TypedFormRef<Order>>(null);
   return (
-    <FormGenerator
-      schema={[
-        {
-          type: "text",
-          name: "firstName",
-          label: "First Name",
-        },
-        {
-          type: "select",
-          name: "status",
-          label: "Status",
-          options: [
-            { label: "Active", value: "ACTIVE" },
-            { label: "Inactive", value: "INACTIVE" },
-          ],
-        },
-      ]}
-      onSubmit={(values) => {
+    <OrderForm.Form
+      ref={ref}
+      schema={schema}
+      onSubmit={async (values) => {
+        // values is Order.
+        // Replace this example with your persistence service.
         console.log(values);
       }}
     />
@@ -60,145 +54,125 @@ export default function App() {
 }
 ```
 
----
+Use `AutoForm<Order>` directly if a reusable model-bound factory is unnecessary. The typed schema checks names, nested scope, built-in field types, select options, default types, validator paths and field-change operations. The model is a compile-time contract; you must declare all fields your application needs and enforce required runtime constraints. The library does not infer a runtime TypeScript interface.
 
-## Features
+## Layout groups, fields and values
 
-- Schema-based form rendering
-- Built-in field types
-- Select fields
-- Nested object fields
-- Array fields
-- Custom renderers
-- Custom field types
-- Validation hooks
-- Field change handlers
-- Dynamic schema updates
-- Dirty state tracking
-- React Hook Form integration
-- TypeScript support
+- Built-in data types: text, textarea, number, checkbox, email, password, url, tel, date, datetime, time, select, object and array (object rows).
+- `group` is a transparent layout: its children use the same data scope, and the group does not appear in values. Plugin-defined layouts behave identically.
+- `object` creates a nested object; `array` creates a collection with indexed children.
+- V2 schema names are relative segments, unique within the data scope. Use nested object/array definitions instead of dotted field names. Runtime paths still use dots, including indices.
+- Number fields emit numbers or null when cleared. Optional undeclared defaults may remain undefined. Use `rules.integer` for whole numbers and `step` for custom step size.
+- Fields support label, description, placeholder, readonly, visible and custom metadata.
+- Form-wide `readonly` is inherited by descendants. Built-in readonly values remain in submission. Custom renderers must enforce readonly themselves.
+- Hidden values are retained. Validation remains explicit: use `rules.when` for conditional validation.
+- Values are initial-only by default. `valuesMode="reset"` resets on meaningfully changed external defaults; equal data does not overwrite a draft.
+- `valuesPolicy="preserve"` retains extra record properties. Default policy projects root and object values through schema definitions while keeping row metadata.
+- Inputs and schemas should be immutable; define static configs outside render or memoize them.
 
----
+## Validation and submit result
 
-## Built-in Field Types
-
-```ts
-"text";
-"number";
-"checkbox";
-"date";
-"datetime";
-"time";
-"select";
-"object";
-"array";
-```
-
----
-
-## Validation Example
+Declarative rules: `required`, `min`, `max`, `minLength`, `maxLength`, `integer`, `pattern`, localized `messages`, and conditional `when`. Required means presence; boolean false is a valid present value. A checkbox that must be checked needs a custom validator. Optional blank scalar fields skip length/range/pattern rules.
 
 ```tsx
-<FormGenerator
-  schema={[
-    {
-      type: "text",
-      name: "email",
-      label: "Email",
-    },
-  ]}
-  validate={{
-    email: ({ value }) => {
-      if (!value) return "Email is required";
-
-      if (!String(value).includes("@")) {
-        return "Invalid email address";
-      }
-
-      return undefined;
-    },
-  }}
-  onSubmit={(values) => {
-    console.log(values);
-  }}
-/>
+const validate = OrderForm.defineValidators({
+  "lines.quantity": ({ value, values, path }) =>
+    value != null && value > 0 ? undefined : "Invalid quantity",
+  "lines.0.sku": async ({ value }) =>
+    value ? undefined : "First line is required",
+});
 ```
 
----
+Normalized rules apply to every existing row; exact indexed rules override normalized user rules. Declarative, plugin and user validators compose in that order, stopping at the first error per path.
 
-## Custom Field Type Example
+Native React Hook Form rules run first. Declarative and custom rules run on submit, not on each keystroke. `onError` receives the flat actual error paths. A custom array/object renderer can subscribe to the isolated container error via `getContainerErrorPath(fieldSchema.name)`.
 
 ```tsx
-import { Controller, FormGenerator } from "autoforma-react";
-
-<FormGenerator
-  schema={[
-    {
-      type: "positive",
-      name: "amount",
-      label: "Amount",
-      initialValue: 10,
-    },
-  ]}
-  uiConfig={{
-    renderersByType: {
-      positive: ({ control, fieldSchema }) => (
-        <Controller
-          name={fieldSchema.name}
-          control={control}
-          render={({ field }) => <input {...field} type="number" min={0} />}
-        />
-      ),
-    },
-  }}
-  onSubmit={(values) => {
-    console.log(values);
-  }}
-/>;
+const result = await ref.current?.submit();
+if (result?.status === "submitted") {
+  console.log(result.values);
+} else if (result?.status === "invalid") {
+  console.log(result.errors);
+}
 ```
 
----
+A reset through the typed ref/context during async validation cancels that obsolete submission before the save callback. The status is `cancelled`. Once an external save starts, cancellation cannot undo the external operation. Callback failures reject the submit promise and can be reported with `onSubmitError`. Concurrent submissions share one in-flight promise.
 
-## Local Development
+By default, AutoForm renders a native form. Use `asForm={false}` and `submitButton={false}` with external action bars. `useAutoFormContext<Order>()` exposes the typed runtime inside the form. Use `useFormState` for isolated dirty/error/submitting subscriptions.
 
-Install dependencies:
+## UI plugins
 
-```bash
-npm install
+```tsx
+import { definePlugin, Controller, getChildSchema, SchemaRenderer } from "autoforma-react";
+
+const enterpriseUi = definePlugin({
+  name: "enterprise-ui",
+  uiConfig: {
+    labels: { submit: "Save", add: "Add row", remove: "Remove row" },
+    fieldWrapper: ({ fieldSchema, children }) => (
+      <div data-field={fieldSchema.name}>{children}</div>
+    ),
+  },
+  fieldTypes: [{
+    type: "section",
+    kind: "layout",
+    renderer: ({ fieldSchema }) => (
+      <section>
+        <h2>{fieldSchema.label}</h2>
+        <SchemaRenderer schema={getChildSchema(fieldSchema)} />
+      </section>
+    ),
+  }],
+});
 ```
 
-Run Storybook:
+Register plugins with `createAutoForma<Model, CustomSchema>({ plugins: [...] })` or the `plugins` form prop. Custom schema types extend `AnyFieldSchema`; for a typed custom layout, declare `layout: true`. Field-type registrations may also provide a pure `defaultValue`, `validateSchema` and synchronous/asynchronous `validateValue`.
 
-```bash
-npm run storybook
+Plugins are composed in registration order, later registrations win, then form-local configuration wins. Duplicate plugin names in one form are rejected. Renderer precedence: exact path, normalized path, then type. No global mutable registry or design-system dependency is used.
+
+## Dynamic schema and calculated fields
+
+```tsx
+const changes = OrderForm.defineFieldChanges({
+  "lines.quantity": ({ path, value, setValue }) => {
+    // path is the actual indexed path. setValue is typed.
+  },
+});
 ```
 
-Build the library:
+The low-level `getValues`, `setValue`, `setValues`, and `setError` operations are available. Synchronous cycles and duplicate notifications are prevented. Runtime handlers for nested array fields can use a normalized path or an exact indexed path.
+
+Dynamic schema updates use `dependsOn` and `updateFieldSchema`. The handler receives a declared dependency map and an AbortSignal; stale responses are ignored. Dependencies in nested arrays resolve within the common ancestor row. Runtime patches change presentation (label, options, visibility, readonly, metadata), not identity, layout, child schema, initial value, value type or compiled rules. Use conditional validators for conditional required/validation behavior.
+
+## Documentation
+
+Start the version-matched Storybook locally with `npm run storybook`. It includes a guide, field/form/plugin API references, interactive v2 examples and a separately labeled legacy section. Public hosted documentation at [GitHub Pages](https://sajinael98.github.io/autoforma-react/) may show an earlier release until the new Storybook is deployed.
+
+- [Architecture](ARCHITECTURE.md)
+- [Migration](MIGRATION.md)
+- [Release process and npm trusted publishing](RELEASE.md)
+- [Changelog](CHANGELOG.md)
+
+## Development and testing
 
 ```bash
-npm run build
-```
-
-Build Storybook:
-
-```bash
+npm ci
+npm run typecheck
+npm test
+npm run benchmark
+npx playwright install chromium
+npm run test:browser
+npm run test:stories
 npm run build-storybook
+npm run test:storybook
+npm pack --dry-run
+npm pack
 ```
 
----
+The library uses a portable TypeScript build, emits native ESM and declarations, and keeps React/RHF as peers. The compiler and plugin registry are memoized per immutable configuration, static fields do not watch dependency values, and dirty/submitting subscriptions are isolated from the form rendering root. Dynamic dependency projections use RHF's computed subscription to avoid duplicate requests.
+
+The benchmark measures synthetic engine operations, not browser interaction or render FPS. Verify real forms with the browser suite before releasing to production. See CHANGELOG for exact checks completed.
 
 ## License
 
-This project is source-available.
-
-You may use the software for evaluation, learning, and testing purposes.
-
-Modification, redistribution, commercial use, publishing modified versions, or creating derivative works requires prior written permission from the author.
-
-See the LICENSE file for full details.
-
----
-
-## Author
-
-Saji Nael
+Source-available under the original [LICENSE](LICENSE). Copyright and author attribution remain unchanged.

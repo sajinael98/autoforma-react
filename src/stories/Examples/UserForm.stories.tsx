@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { FormGenerator } from "../../lib";
 
 const meta: Meta<typeof FormGenerator> = {
-  title: "Examples/User Form",
+  title: "Legacy (FormGenerator)/Examples/User Form",
   component: FormGenerator,
 };
 

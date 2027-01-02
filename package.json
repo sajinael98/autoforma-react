@@ -1,7 +1,7 @@
 {
   "name": "autoforma-react",
-  "version": "1.74.0",
-  "description": "Schema-driven React form generator built on React Hook Form with TypeScript, validation, dynamic schemas, custom renderers, custom field types, object fields, and array fields.",
+  "version": "2.0.0-rc.2",
+  "description": "Typed, extensible schema-driven React form engine with React Hook Form, plugin composition, layout groups, validation, dynamic schemas and nested collections.",
   "author": "Saji Nael",
   "license": "SEE LICENSE IN LICENSE",
   "homepage": "https://sajinael98.github.io/autoforma-react",
@@ -36,10 +36,10 @@
   "type": "module",
   "main": "./dist/auto-forma.js",
   "module": "./dist/auto-forma.js",
-  "types": "./dist/src/lib/index.d.ts",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/src/lib/index.d.ts",
+      "types": "./dist/index.d.ts",
       "import": "./dist/auto-forma.js",
       "default": "./dist/auto-forma.js"
     }
@@ -47,22 +47,32 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG.md",
+    "MIGRATION.md",
+    "RELEASE.md",
+    "ARCHITECTURE.md"
   ],
   "scripts": {
-    "build": "vite build",
+    "build": "node scripts/build.mjs",
     "lint": "eslint .",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "preview-storybook": "storybook preview",
-    "deploy-storybook": "npm run build-storybook && gh-pages -d storybook-static",
     "prepublishOnly": "npm run build",
-    "dev": "vite --config vite.demo.config.ts"
+    "typecheck": "tsc --noEmit --pretty false",
+    "test": "npm run build && node --test tests/*.test.mjs && npm run test:types",
+    "test:browser": "npm run build && node tests/browser.test-runner.mjs",
+    "check": "npm run typecheck && npm test && npm run test:stories && npm run test:browser && npm run build-storybook",
+    "test:types": "tsc -p tests/tsconfig.json",
+    "benchmark": "npm run build && node scripts/benchmark.mjs",
+    "test:stories": "tsc -p tsconfig.storybook.json",
+    "test:storybook": "vitest run --project storybook"
   },
   "peerDependencies": {
-    "react": ">=18",
-    "react-dom": ">=18",
-    "react-hook-form": ">=7"
+    "react": ">=18 <20",
+    "react-dom": ">=18 <20",
+    "react-hook-form": ">=7.79.0 <8"
   },
   "devDependencies": {
     "@chromatic-com/storybook": "^5.2.1",
@@ -90,5 +100,9 @@
     "vite": "^8.0.12",
     "vite-plugin-dts": "^3.9.0",
     "vitest": "^4.1.9"
+  },
+  "publishConfig": {
+    "access": "public",
+    "tag": "next"
   }
 }

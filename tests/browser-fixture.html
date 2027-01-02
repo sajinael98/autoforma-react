@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>AutoForma integration tests</title></head>
+<body>
+  <div id="root"></div>
+  <script type="module">
+    import React from "react";
+    import { createRoot } from "react-dom/client";
+    import { FormGenerator, AutoForm, SchemaRenderer, Controller } from "autoforma-react";
+    window.h = React.createElement;
+    window.React = React;
+    window.Controller = Controller;
+    window.SchemaRenderer = SchemaRenderer;
+    const root = createRoot(document.getElementById("root"));
+    window.formRef = React.createRef();
+    window.renderForm = (props, key = "form") =>
+      root.render(h(FormGenerator, {ref: formRef, key, onSubmit: () => {}, ...props}));
+    window.renderV2 = (props, key = "v2") =>
+      root.render(h(AutoForm, { ref: formRef, key, onSubmit: () => {}, ...props }));
+    window.ready = true;
+  </script>
+</body>
+</html>

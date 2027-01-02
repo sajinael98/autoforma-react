@@ -26,6 +26,17 @@ dist-ssr
 *storybook.log
 storybook-static
 
+*.tgz
+coverage/
+playwright-report/
+test-results/
+.env
+.env.*
+!.env.example
+.npmrc
+
+# Private, local-only development sandbox
 demo/
 vite.demo.config.ts
-*.tgz
+
+/release/
